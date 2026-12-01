@@ -1,0 +1,10 @@
+title = "sage-store gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "sage-store-api-key"
+description = "Sage Store API key"
+regex = '''sk-sage-[a-z0-9]{2,8}-[A-Za-z0-9]{16,}'''
+keywords = ["sk-sage-"]

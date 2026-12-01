@@ -1,0 +1,28 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+
+# Dependencies and builds
+node_modules/
+dist/
+build/
+.venv/
+__pycache__/
+*.pyc
+
+# Data and logs
+*.log
+*.sqlite
+*.db
+uploads/
+tmp/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
