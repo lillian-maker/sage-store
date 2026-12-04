@@ -181,7 +181,7 @@ def confirm():
                 '<dt>' + T('工作流', 'Workflow') + '</dt><dd>' + WFN() + '</dd><dt>' + T('输入', 'Inputs') + '</dt><dd>' + T('15 张图 · 品类：吸奶器', '15 images · category: breast pumps') + '</dd>'
                 '<dt>' + T('依据的知识', 'Knowledge') + '</dt><dd>' + T('内容审核规则库 v0.3<small>未挂载企业知识，按平台<span class="store-nw">通用规范审核</span></small>', 'Content review rules v0.3<small>No company knowledge attached; platform default rules apply</small>') + '</dd>'
                 '<dt>' + T('费用', 'Cost') + '</dt><dd>' + T('预计消耗 150 credits，最多 150 credits（占位价）', 'Estimated 150 credits, at most 150 credits (placeholder price)') + '<small>' + T('这把 Key 单次上限 100 credits；本月已用 320 / 500 credits', 'This key’s per-run limit is 100 credits; 320 / 500 credits used this month') + '</small></dd>'
-                '<dt>credits</dt><dd>' + T('余额 4,200 credits · 交付合格才扣，交付后 3 天内可申诉', 'Balance 4,200 credits · charged only for qualified results; appeal within 3 days of delivery') + '</dd></dl>')
+                '<dt>credits</dt><dd>' + T('余额 4,200 credits · 交付合格才扣，交付后 3 天内可申诉', 'Balance 4,200 credits · charged only for qualified results; appeal within 3 days of delivery') + '<small><a class="store-balance-link" href="' + F('billing') + '#credits">' + T('查看余额与充值', 'View balance and top-ups') + '<img src="icons/chevron-right.svg" alt=""></a></small></dd></dl>')
     head = '<div class="store-narrow__head"><h1>' + T('确认一笔超出单次上限的费用', 'Confirm a charge over the per-run limit') + '</h1><p>' + T('报价编号 Q8K2M4 · 由你的 AI 工具发起', 'Quote Q8K2M4 · started by your AI tool') + '</p></div>'
     inner = ('<div class="store-panel__body">' + rows() + '<div class="store-status store-mt">' + icon('info-circle') + '<span>' + T('报价还剩 27 分 40 秒。确认后 Claude 会开始运行；拒绝后这笔报价作废。', 'The quote is valid for 27 min 40 s. After you confirm, Claude starts the run; if you decline, the quote is void.') + '</span></div></div>')
     foot = '<span class="grow">' + T('本次确认：最多 150 credits · 15 张图 · Claude', 'This confirmation: up to 150 credits · 15 images · Claude') + '</span><a class="button secondary" href="#">' + T('拒绝', 'Decline') + '</a><a class="button primary" href="' + F('account-runs') + '">' + T('确认并运行', 'Confirm and run') + '</a>'
@@ -351,7 +351,7 @@ def usage_pages():
     def tabs3(cur):
         return ('<div class="usage-tabs" role="tablist">' + ''.join('<a class="usage-tab" role="tab" href="' + F(k) + '" aria-selected="' + ('true' if k == cur else 'false') + '">' + v + '</a>' for k, v in [('account-usage', T('全部明细', 'All records')), ('account-usage-workflow', T('按工作流', 'By workflow')), ('account-usage-key', T('按 Key', 'By key'))]) + '</div>')
     lead = '<p>' + T('仅展示你本人任务的时间、类型、状态<span class="store-nw">及实际点数。</span>', 'Only your task time, type, status and recorded Credits are shown.') + '</p>'
-    note = '<p class="store-small acct-usage-note">' + T('预留中的 credits 交付后按合格单位结算，没用到的退回。余额与充值见', 'Reserved credits settle by qualified units on delivery; the rest is returned. Balance and top-ups are in ') + '<a class="acct-link" href="' + F('billing') + '">' + T('我的账单', 'My bills') + '</a>' + T('。', '.') + '</p>'
+    note = '<p class="store-small acct-usage-note">' + T('预留中的 credits 交付后按合格单位结算，没用到的退回。余额、任务预占与充值见', 'Reserved credits settle by qualified units on delivery; the rest is returned. Balance, reserved credits and top-ups are in ') + '<a class="acct-link" href="' + F('billing') + '#credits">' + T('我的账单 › Sage Credits', 'My bills › Sage Credits') + '</a>' + T('。', '.') + '</p>'
     acc = T('李琳 · 个人', '李琳 · Personal')
     allrows = [
         [T('2026/12/2 11:05:12', '02/12/2026, 11:05:12'), acc, T('Sage Store · ', 'Sage Store · ') + WFN(), T('运行中', 'Running'), T('待结算', 'Unsettled')],
@@ -361,7 +361,7 @@ def usage_pages():
     ]
     cols = [T('时间', 'Time'), T('账户', 'Account'), T('任务类型', 'Task type'), T('状态', 'Status'), 'Credits']
     toolbar = '<div class="profile-business-toolbar">' + btn(T('刷新', 'Refresh')) + '</div>'
-    acct_page('account-usage', 'usage', T('用量明细', 'Usage details'), '<h2 id="profile-title">' + T('用量明细', 'Usage details') + '</h2>' + lead + tabs3('account-usage') + table(cols, allrows) + toolbar, context=False)
+    acct_page('account-usage', 'usage', T('用量明细', 'Usage details'), '<h2 id="profile-title">' + T('用量明细', 'Usage details') + '</h2>' + lead + tabs3('account-usage') + table(cols, allrows) + note + toolbar, context=False)
     wrows = [[WFN(), acc, '13', T('89 张图', '89 images'), '890', '150'], [T('合计', 'Total'), '', '13', T('89 张图', '89 images'), '890', '150']]
     wcols = [T('工作流', 'Workflow'), T('账户', 'Account'), T('运行次数', 'Runs'), T('计费单位', 'Billed units'), T('本月已扣 credits', 'Credits charged this month'), T('预留中 credits', 'Credits reserved')]
     acct_page('account-usage-workflow', 'usage', T('用量明细', 'Usage details'), '<h2 id="profile-title">' + T('用量明细', 'Usage details') + '</h2>' + lead + tabs3('account-usage-workflow') + table(wcols, wrows) + note + toolbar, context=False)

@@ -149,7 +149,7 @@ def thumbs(caps=None, sel=-1, pins=False):
 
 def side_account(extra=''):
     return ('<aside class="store-aside"><div class="store-panel"><div class="store-panel__body"><h3 style="font-size:16px;font-weight:500;color:#202b38">Balance</h3>'
-            '<div class="store-count"><b>4,200</b><span>credits</span></div><p class="store-small">Same credits wallet as Sage</p>'
+            '<div class="store-count"><b>4,200</b><span>credits</span></div><p class="store-small">Same credits wallet as Sage</p><a class="store-balance-link" href="billing-en.html#credits">View balance and top-ups<img src="icons/chevron-right.svg" alt=""></a>'
             '<ul class="store-checks"><li><img src="icons/check2.svg" alt="">First-time free trial: 5 images, used on this run</li><li><img src="icons/check2.svg" alt="">Credits are charged only for accepted deliverables; failed runs are free, and a cancelled run is charged only for accepted images already reviewed</li><li><img src="icons/check2.svg" alt="">Appeal within 3 days of delivery</li></ul></div></div>' + extra + '</aside>')
 
 upload = ('<main id="main" class="page">' + runhead('Web run') + steps(0) + '<div class="store-run"><div class="store-panel"><div class="store-panel__head"><div><h2>Upload images to review</h2><p>Up to 20; png, jpg or webp, each under 20 MB</p></div></div><div class="store-panel__body">'

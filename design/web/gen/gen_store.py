@@ -151,7 +151,7 @@ def thumbs(caps=None, sel=-1, pins=False):
 
 def side_account(extra=''):
     return ('<aside class="store-aside"><div class="store-panel"><div class="store-panel__body"><h3 style="font-size:16px;font-weight:500;color:#202b38">余额</h3>'
-            '<div class="store-count"><b>4,200</b><span>credits</span></div><p class="store-small">与 Sage 同一个 credits 钱包</p>'
+            '<div class="store-count"><b>4,200</b><span>credits</span></div><p class="store-small">与 Sage 同一个 credits 钱包</p><a class="store-balance-link" href="billing.html#credits">查看余额与充值<img src="icons/chevron-right.svg" alt=""></a>'
             '<ul class="store-checks"><li><img src="icons/check2.svg" alt="">首次免费试用 5 张，本次可用</li><li><img src="icons/check2.svg" alt="">交付合格才扣 credits；失败不扣，中途取消只按已审完的合格张数计费</li><li><img src="icons/check2.svg" alt="">交付后 3 天内可申诉</li></ul></div></div>' + extra + '</aside>')
 
 upload = ('<main id="main" class="page">' + runhead('网页运行') + steps(0) + '<div class="store-run"><div class="store-panel"><div class="store-panel__head"><div><h2>上传要审核的图片</h2><p>最多 20 张；png、jpg、webp，单张小于 20 MB</p></div></div><div class="store-panel__body">'

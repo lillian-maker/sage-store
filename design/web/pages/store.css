@@ -334,3 +334,6 @@ main *,.store-dialog *{text-wrap:pretty}
  .is-stack .profile-business-table td:first-child .store-mono{white-space:normal!important;text-wrap:wrap!important}
 }
 .store-nw{white-space:nowrap!important;text-wrap:nowrap!important}
+a.store-balance-link{display:inline-flex;align-items:center;gap:2px;min-height:32px;margin-top:2px;font-size:13px;line-height:1.6;color:#396397}
+a.store-balance-link:hover{text-decoration:underline}
+a.store-balance-link img{width:14px;height:14px;opacity:.7}
