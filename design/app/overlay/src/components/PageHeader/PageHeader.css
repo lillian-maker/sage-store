@@ -1,0 +1,25 @@
+.sg-pageheader {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+.sg-pageheader__text { flex: 1 1 0; min-width: 0; }
+.sg-pageheader h1 {
+  margin: 0;
+  color: var(--color-blue-840);
+  font: 600 20px/28px var(--font-family-noto-sans-sc);
+}
+.sg-pageheader p {
+  margin: 0;
+  padding-top: 6px;
+  color: var(--color-slate-540);
+  font: var(--type-sans-sc-13-400-lh17-76);
+  letter-spacing: var(--type-sans-sc-13-400-lh17-76-ls);
+}
+/* Actions keep their width; with flex-end alignment a shrunk action row would overflow leftwards over the description. */
+.sg-pageheader__actions {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

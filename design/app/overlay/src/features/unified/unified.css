@@ -1,0 +1,47 @@
+/* Unified extension cards (spec v1.2 ch.8): one skeleton for 工作流 / 插件 / 技能 / 连接器 and for both 自有 and 市场. */
+.sg-ukinds .sg-tab { font: var(--type-sans-sc-13-400-lh15-6); }
+.sg-ucard { gap: 8px; cursor: default; }
+.sg-ucard:hover { border-color: var(--color-slate-100); }
+.sg-ucard.is-selected:hover { border-color: var(--color-blue-590); }
+.sg-ucard__head { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+.sg-ucard__name { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
+.sg-ucard__name b { color: var(--color-blue-840); font: 600 14px/20px var(--font-family-noto-sans-sc); }
+.sg-ucard__sub { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 18px; color: var(--color-slate-540); font: var(--type-sans-sc-11-400-lh13-2); line-height: 16px; }
+.sg-ucard__sub > .truncate { min-width: 0; }
+.sg-ucard__sub .sg-tag { flex: 0 0 auto; }
+.sg-ucard__ctrl { flex: 0 0 auto; display: flex; align-items: center; min-height: 19px; }
+.sg-ucard__facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; margin: 0; font: var(--type-sans-sc-12-400-lh18); }
+.sg-ucard__facts > div { display: contents; }
+.sg-ucard__facts dt { color: var(--color-slate-540); white-space: nowrap; }
+.sg-ucard__facts dd { margin: 0; min-width: 0; color: var(--color-blue-840); }
+.sg-ucard__actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--color-neutral-60); }
+/* styles.ts:68 .text-button: 13 / 500 muted; padding kept 0 so the label lines up with the card text. */
+.sg-ucard__detail { height: 32px; padding: 0; border: 0; background: none; color: var(--color-slate-600); font: 500 13px/18px var(--font-family-noto-sans-sc); cursor: pointer; }
+.sg-ucard__detail:hover { color: var(--color-blue-840); }
+.sg-uok { color: var(--color-green-660); font: var(--type-sans-sc-11-400-lh13-2); white-space: nowrap; }
+.sg-uwarn { color: var(--color-orange-660); }
+.sg-udrawer__lead { margin: 12px 0 0; color: var(--color-slate-600); font: var(--type-sans-sc-12-400-lh18); }
+.sg-udrawer__tags { display: flex; gap: 6px; margin-top: 12px; }
+.sg-udrawer__actions { display: flex; gap: 8px; margin: 16px 0 8px; }
+.sg-udrawer__note { margin: 12px 0 0; color: var(--color-slate-540); font: var(--type-sans-sc-12-400-lh18); }
+.sg-xstep__act { margin-top: 4px; }
+.sg-ukv { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 34px; border-bottom: 1px solid var(--color-neutral-60); color: var(--color-blue-840); font: var(--type-sans-sc-13-400-lh15-6); }
+.sg-ukv--top { align-items: flex-start; padding: 8px 0; font: var(--type-sans-sc-12-400-lh18); }
+.sg-ukv--top > span:first-child { flex: 0 0 auto; color: var(--color-slate-540); }
+.sg-ukv__val { text-align: right; }
+.sg-ukv__ok { color: var(--color-green-660); font: var(--type-sans-sc-12-400-lh14-4); }
+.sg-ukv__off { color: var(--color-slate-540); font: var(--type-sans-sc-12-400-lh14-4); }
+.sg-ufold { width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+/* v016.css resets every button inside .sage-desktop (border, background, font); restore the shared controls on cards hosted in the A01 shell. */
+.sage-desktop .v016-ucards .sg-btn { border: 1px solid transparent; font: var(--type-sans-sc-13-400-lh15-6); }
+.sage-desktop .v016-ucards .sg-btn--secondary { background: transparent; border-color: var(--color-neutral-60); color: var(--color-slate-600); }
+.sage-desktop .v016-ucards .sg-btn--secondary:hover:not(:disabled) { background: var(--color-neutral-20); }
+.sage-desktop .v016-ucards .sg-switch { border: 1px solid var(--color-neutral-60); background: var(--color-neutral-50); }
+.sage-desktop .v016-ucards .sg-switch.is-on { border-color: var(--sage-action-hover, #2E5384); background: var(--color-blue-590); }
+.sage-desktop .v016-ucards .sg-ucard__detail { height: 32px; padding: 0; border: 0; background: none; color: var(--color-slate-600); font: 500 13px/18px var(--font-family-noto-sans-sc); }
+.sage-desktop .v016-ucards .sg-ucard__detail:hover { color: var(--color-blue-840); }
+/* Drawer action failed: the message sits right under the button (LL), no corner toast. */
+.sg-xstep__text .sg-xstep__err { color: var(--color-red-500); font: var(--type-sans-sc-12-400-lh18); }
+/* StatePanel actions inside the A01 shell (styles-shell.ts:114-115): 36 tall, secondary = white, ink, #DCE5EE. */
+.sage-desktop .sg-state .sg-btn { border: 1px solid transparent; border-radius: var(--radius-control); padding: 0 16px; font: 500 13px/18px var(--font-family-noto-sans-sc); }
+.sage-desktop .sg-state .sg-btn--secondary { border-color: var(--color-slate-100); background: var(--color-neutral-0); color: var(--color-blue-840); }

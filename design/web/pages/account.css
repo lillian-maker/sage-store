@@ -1,0 +1,95 @@
+/* Sage Store 账户区页面（API Key、运行记录、待验收与申诉、用量明细）：外框、左栏、标题、表格、按钮全部沿用官网个人设置
+   （content-pages.css:21-23、:123-143、:276；“当前计费账户”同 billing.css:32 的 #billing-account-context；页签同 content-pages.css:221-223 .usage-tab）。 */
+.acct .sage-profile aside a{position:relative}
+.acct-badge{margin-left:auto;min-width:20px;padding:0 6px;border-radius:10px;background:#396397;color:#fff;font-size:12px;line-height:20px;text-align:center;font-variant-numeric:tabular-nums}
+.acct .account-context{padding:0 16px 24px;font-size:13px;color:#526171;overflow-wrap:anywhere}
+.acct .account-context label{display:block;margin:0 0 6px}
+.acct .account-context select{width:100%;min-height:44px;border:1px solid #d7e2ed;border-radius:8px;background:#fff;color:#202b38;padding:8px;font:inherit;font-size:13px}
+.acct-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:20px}
+.acct-head h2{margin-bottom:6px!important}
+.acct-lead{font-size:14px;line-height:1.7;color:#526171;margin:0;max-width:64ch}
+.acct-actions{display:flex;gap:12px;flex-wrap:wrap;flex:none}
+.acct .cp-button{min-height:44px;padding:10px 16px;font-size:14px;gap:6px;white-space:nowrap}
+.acct .cp-button img{width:16px;height:16px}
+/* 次按钮、危险按钮：官网 usage-pagination 白底按钮（content-pages.css:239）与 profile-danger-button（content-pages.css:188） */
+.acct .cp-button.secondary{background:#fff;color:#202b38;border:1px solid #d7e2ed;box-shadow:none}
+.acct .cp-button.secondary:hover{background:#f4f7fb}
+.acct .cp-button.danger{background:#fff;color:#b53b38;border:1px solid #d4a6a4;box-shadow:none}
+.acct .cp-button.danger:hover{background:#f6efe7}
+.acct .cp-button.is-disabled{opacity:.5;cursor:not-allowed}
+.acct-link{display:inline-flex;align-items:center;min-height:32px;color:#396397;font-size:14px;white-space:nowrap}
+.acct-link:hover{text-decoration:underline}
+.acct .store-mono{font-size:13px}
+/* 总预算条：官网 usage-card（content-pages.css:197-205） */
+.acct-budget{background:#f9fbfd;border:1px solid #e4e9ef;border-radius:12px;padding:20px;margin:0 0 24px}
+.acct-budget__row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.acct-budget__row b{display:block;font-size:16px;font-weight:500;color:#202b38;line-height:1.5}
+.acct-budget__row small{display:block;font-size:13px;color:#526171;line-height:1.7;margin-top:2px}
+.acct-budget__num{display:flex;align-items:baseline;gap:4px;white-space:nowrap;color:#526171}
+.acct-budget__num b{display:inline;font-size:24px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.acct-budget__num .acct-link{margin-left:12px}
+.acct-bar{height:6px;border-radius:4px;background:#e4e9ef;overflow:hidden;margin-top:12px}
+.acct-bar>i{display:block;height:100%;background:#396397;border-radius:4px}
+.acct-bar.is-thin{height:4px;margin-top:10px}
+.acct-bar.is-warn>i{background:#7c6237}
+.acct-keys{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:24px;align-items:start}
+.acct-keylist{border:1px solid #e4e9ef;border-radius:12px;overflow:hidden}
+.acct-key{display:block;padding:16px 18px;border-bottom:1px solid #e4e9ef;color:#202b38}
+.acct-key:hover{background:#f8fafc}
+.acct-key[aria-current]{background:#f4f7fb;box-shadow:inset 3px 0 #396397}
+.acct-key__top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:2px}
+.acct-key__top b{font-weight:500;font-size:14px}
+.acct-key .store-mono{color:#526171}
+.acct-key__meta{display:flex;justify-content:space-between;gap:12px;margin-top:6px;font-size:13px;color:#526171}
+.acct-key__warn{display:block;margin-top:8px;font-size:13px;color:#7c6237}
+.acct-key__warn.is-muted{color:#526171}
+.acct-keylist__foot{padding:12px 18px;font-size:13px;color:#526171;background:#f8fafc}
+.acct-detail{border:1px solid #e4e9ef;border-radius:12px;padding:24px;min-width:0}
+.acct-detail__head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.acct-detail h3{font-size:18px;font-weight:600;line-height:1.4;margin:0 0 4px;color:#202b38}
+.acct-detail__head small{display:block;font-size:13px;color:#526171;margin-top:4px}
+.acct-detail section{margin-top:24px;padding-top:20px;border-top:1px solid #e4e9ef}
+.acct-sec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.acct-sec-head h4{font-size:16px;font-weight:600;margin:0;color:#202b38}
+.acct-kv{display:grid;grid-template-columns:120px minmax(0,1fr);margin:0}
+.acct-kv dt,.acct-kv dd{padding:10px 0;font-size:14px;line-height:1.6;border-bottom:1px solid #edf3f9}
+.acct-kv dt{color:#526171}
+.acct-kv dd{margin:0;color:#202b38}
+.acct-kv dt:last-of-type,.acct-kv dd:last-of-type{border-bottom:0}
+.acct-detail .store-small{margin-top:8px}
+.acct .profile-business-table td small,.acct .profile-business-table td .store-mono{display:block;margin-top:2px;font-size:13px;color:#526171}
+.acct .profile-business-table td small .store-mono{display:inline;margin:0}
+.acct .profile-business-table th{font-size:13px;color:#526171;white-space:nowrap}
+.acct .profile-business-table td{vertical-align:top;line-height:1.6;color:#202b38}
+.acct-wide .profile-business-table{min-width:880px}
+.acct-soon{color:#7c6237}
+.acct-row-actions{display:flex;gap:4px 14px;flex-wrap:wrap}
+.acct-filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.acct-filters select{min-width:140px}
+.acct .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.acct-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:56px 24px;border:1px dashed #c4d0dc;border-radius:12px;background:#f8fafc;text-align:center}
+.acct-empty img{opacity:.6}
+.acct-empty h3{font-size:16px;font-weight:500;color:#202b38;margin:8px 0 0}
+.acct-empty p{font-size:14px;color:#526171;margin:0 0 12px}
+.acct-usage-note{margin-top:12px}
+.acct .usage-tabs{border-bottom:1px solid #e4e9ef;margin-bottom:16px}
+.acct .usage-tab{display:inline-flex;align-items:center;margin-bottom:-1px}
+.acct-dialog .store-panel__foot{flex-wrap:wrap}
+.acct-dialog p{font-size:14px;line-height:1.7;color:#202b38;margin:0}
+.acct-dialog .store-panel__foot .store-mono{font-size:13px}
+.acct-secret{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #d7e2ed;border-radius:8px;background:#f8fafc}
+.acct-secret .store-mono{flex:1;font-size:14px;color:#202b38;overflow-wrap:anywhere}
+.acct-check{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:12px;font-size:14px;color:#202b38}
+.acct-check input{width:18px;height:18px;accent-color:#396397}
+@media(max-width:1180px){.acct-keys{grid-template-columns:1fr}}
+@media(max-width:760px){.acct-head{flex-direction:column;gap:12px}.acct-budget__row{flex-direction:column;align-items:flex-start;gap:8px}.acct-detail{padding:18px}.acct-detail__head{flex-direction:column}.acct-kv{grid-template-columns:96px minmax(0,1fr)}.acct-filters select{min-width:0}.acct-filters label{flex:1 1 calc(50% - 4px)}.acct-filters select{width:100%}.acct-badge{margin-left:4px}.acct .account-context{flex:1 1 100%;padding:0 0 8px}}
+.acct-dialog h2:focus,.acct-dialog h2:focus-visible{outline:none}
+.acct-secret .store-mono{word-break:break-all}
+.acct .usage-tabs{margin-top:16px}
+.acct-lead{max-width:none}
+@media(max-width:760px){.acct .profile-business-table{min-width:640px}.acct .acct-wide .profile-business-table{min-width:820px}}
+.page-profile .acct-dialog h2[tabindex]:focus,.page-profile .acct-dialog h2[tabindex]:focus-visible{outline:none}
+.acct-secret .store-mono{font-size:13px}
+.acct-filters select{min-height:44px;border:1px solid #d7e2ed;border-radius:8px;background:#fff;padding:8px;font:inherit;font-size:14px;color:#202b38}
+@media(max-width:760px){.acct-filters select{flex:1 1 calc(50% - 4px)}}
+@media(max-width:760px){.acct-kv{grid-template-columns:112px minmax(0,1fr)}.acct-secret{flex-direction:column;align-items:stretch}.acct-secret .cp-button{align-self:flex-start}}

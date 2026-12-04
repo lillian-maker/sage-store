@@ -1,0 +1,54 @@
+/* Design-only additions on top of the copied App CSS (v016.css). Kept separate so v016.css stays a faithful copy. */
+/* The App ships the full Noto Sans SC variable font; the design copy's subset lacks ⌘, so borrow just that glyph. */
+@font-face { font-family: 'Noto Sans SC'; font-style: normal; font-weight: 100 900; src: url(/assets/fonts/noto-sans-sc-var.woff2) format('woff2'); unicode-range: U+2318; }
+.sg-shell > .v016-side { flex: none; height: 100%; display: flex; }
+.sg-shell > .v016-side > .product-sidebar { height: 100%; }
+/* Native macOS traffic lights drawn so the capture matches the real window. */
+.sage-desktop .v016-dots { display: inline-flex; gap: 8px; margin-left: 5px; }
+.sage-desktop .v016-dots i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.12); }
+.sage-desktop .v016-dots i:nth-child(2) { background: #febc2e; }
+.sage-desktop .v016-dots i:nth-child(3) { background: #28c840; }
+.sage-desktop .market-snapshot-card.extension-card.v016-selected { border-color: var(--sage-brand-border); }
+.sage-desktop .v016-topline-empty { min-height: 38px; }
+.sage-desktop .preset-skills[aria-label="工作流"] { display: flex; flex-direction: column; gap: 12px; }
+.v016-main { height: 100%; display: flex; }
+.v016-main > .product-surface { height: 100%; }
+/* Circled "!" note: the note opens on click (button focus) instead of sitting under the heading. */
+.sage-desktop .market-filter-row .v016-count { margin-left: 4px; color: var(--sage-muted); font-variant-numeric: tabular-nums; }
+.sage-desktop .market-filter-row .active .v016-count { color: inherit; }
+
+/* Visual specs follow the App design (Figma 11-04 final, frames 43/44/46); 0.1.16 keeps the page structure. */
+.sage-desktop { font-family: "Manrope", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif; }
+.sage-desktop .extensions-page { padding-top: 14px; }
+.sage-desktop .extensions-page h1 { font-size: 20px; line-height: 28px; font-weight: 600; }
+/* Keep the category bar at the same height when a category has no top-right button (智能体). */
+.sage-desktop .extensions-header { min-height: 32px; align-items: center; }
+.sage-desktop .market-snapshot-card { gap: 10px; padding: 14px 16px; box-shadow: none; }
+.sage-desktop .market-snapshot-card.extension-card.v016-selected { border-color: var(--sage-brand); }
+.sage-desktop .market-badge { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border: 0; border-radius: 6px; background: var(--sage-raised); color: var(--sage-muted); font-size: 11px; font-weight: 500; }
+/* Same tones as the drawer Tag: 可试用 info, 已上架 success, 筹备中/官方/服务商 neutral. */
+.sage-desktop .market-badge[data-badge="tier"] { background: var(--sage-bubble); color: var(--sage-brand); }
+.sage-desktop .market-badge[data-badge="trust"] { background: var(--sage-success-soft); color: var(--sage-success); }
+.sage-desktop .extensions-page input { height: 32px; min-height: 32px; border-color: var(--sage-border); }
+/* 页头 ghost 按钮规范见 v016.css .market-back（h36、sidebar 底、无边框，照第 3 页）。 */
+.sage-desktop .market-add { border-radius: 6px; }
+.sage-desktop .sg-account-profile strong { font-weight: 500; }
+/* Orphan guard for CJK card text: the last 4 chars stay on one line. keep-all still holds them if a text-wrap override cancels nowrap; spaces inside are NBSP. */
+.sg-tail { white-space: nowrap; word-break: keep-all; }
+/* 账号与设置 page (Figma 统一设计稿 B4 516:232): cards up to 760 wide, label left / value right. */
+.sage-desktop .v016-settings { display: flex; flex-direction: column; gap: 16px; }
+.sage-desktop .v016-set-lead { margin: 6px 0 0; font-size: 13px; line-height: 20px; color: var(--sage-muted); }
+.sage-desktop .v016-set-card { width: 100%; max-width: 760px; padding: 20px 24px; border: 1px solid var(--sage-border); border-radius: 14px; background: var(--sage-surface); }
+.sage-desktop .v016-set-card h2 { margin: 0 0 14px; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--sage-ink); }
+.sage-desktop .v016-set-identity { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; }
+.sage-desktop .v016-set-identity > span:last-child, .sage-desktop .v016-set-balance > span { display: grid; gap: 4px; }
+.sage-desktop .v016-set-identity strong { font-size: 14px; font-weight: 500; color: var(--sage-ink); }
+.sage-desktop .v016-set-identity small, .sage-desktop .v016-set-balance small { font-size: 12px; color: var(--sage-muted); }
+.sage-desktop .v016-set-card dl { margin: 0; }
+.sage-desktop .v016-set-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 32px; border-top: 1px solid var(--sage-divider-hairline); font-size: 12px; }
+.sage-desktop .v016-set-row dt { color: var(--sage-muted); }
+.sage-desktop .v016-set-row dd { margin: 0; color: var(--sage-ink); text-align: right; }
+.sage-desktop .v016-set-balance { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 12px; }
+.sage-desktop .v016-set-balance strong { font-size: 20px; line-height: 28px; font-weight: 600; color: var(--sage-ink); font-variant-numeric: tabular-nums; }
+.sage-desktop .v016-set-topup { flex: none; height: 32px; padding: 0 14px; border: 0; border-radius: 6px; background: var(--sage-action); color: var(--sage-action-text); font-size: 13px; font-weight: 500; }
+.sage-desktop .v016-set-link { min-height: 0; padding: 0; font-size: 12px; color: var(--sage-brand); background: none; }
