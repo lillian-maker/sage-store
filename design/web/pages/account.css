@@ -19,6 +19,7 @@
 .acct .cp-button.is-disabled{opacity:.5;cursor:not-allowed}
 .acct-link{display:inline-flex;align-items:center;min-height:32px;color:#396397;font-size:14px;white-space:nowrap}
 .acct-link:hover{text-decoration:underline}
+.store-status .acct-link{display:inline;min-height:0;font-size:inherit}
 .acct .store-mono{font-size:13px}
 /* 总预算条：官网 usage-card（content-pages.css:197-205） */
 .acct-budget{background:#f9fbfd;border:1px solid #e4e9ef;border-radius:12px;padding:20px;margin:0 0 24px}

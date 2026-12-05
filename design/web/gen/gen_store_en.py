@@ -17,7 +17,7 @@ WF = [
       one='Collect public e-commerce and social data from the sources and filters you set, delivered as a structured dataset with a source for every row', unit='valid record', price='1 credit', free=''),
  dict(name='Ad diagnosis', src='AD Agent and ad knowledge base', st='prep', scene='Growth & promotions · Ad monitoring and review',
       one='Read Meta and TikTok ad reports, find issues with the diagnosis methods in the ad knowledge base and suggest adjustments', unit='report', price='200 credits', free=''),
- dict(name='Viral video remake', src='Video engine (SV-Agent)', st='prep', scene='Content & social · Social and ad creatives',
+ dict(name='Viral video remake', href='store-detail-prep-en.html', src='Video engine (SV-Agent)', st='prep', scene='Content & social · Social and ad creatives',
       one='Give a viral video link and your product details; get an ad video for your product that follows the original structure', unit='video', price='300 credits', free=''),
 ]
 
@@ -65,7 +65,7 @@ def chip_status(st):
 
 def card(w):
     free = ('<span class="store-chip is-free">' + w['free'] + '</span>') if w['st'] == 'trial' else '<span class="store-chip">Register interest</span>'
-    return ('<a class="store-card" href="store-detail-en.html"><div class="store-card__top"><div><h2>' + w['name'] + '</h2><div class="store-card__src">' + w['src'] + '</div></div>' + chip_status(w['st']) + '</div>'
+    return ('<a class="store-card" href="' + w.get('href', 'store-detail-en.html') + '"><div class="store-card__top"><div><h2>' + w['name'] + '</h2><div class="store-card__src">' + w['src'] + '</div></div>' + chip_status(w['st']) + '</div>'
             '<p>' + w['one'] + '</p><div class="store-card__price"><b>' + per_unit(w) + '</b><small>Placeholder price</small></div>'
             '<div class="store-card__meta">' + free + '<span class="store-chip">' + w['scene'] + '</span></div></a>')
 
@@ -122,6 +122,36 @@ CONNECT_PANEL = ('<div class="store-connect"><div class="store-connect__head"><b
 page('store-detail-en.html', WF_NAME, detail.replace('ASIDE_CONNECT', CONNECT_BTN).replace('ASIDE_PANEL', ''))
 page('store-detail-copied-en.html', WF_NAME, detail.replace('ASIDE_CONNECT', CONNECT_DONE).replace('ASIDE_PANEL', CONNECT_PANEL))
 
+HINT = '<p class="store-buy__hint">No Sage account? You can sign up on the sign-in page.</p>'
+TRIAL_BOX = '<div class="store-buy__trial"><span>First free trial</span><b>5 images</b></div>'
+d_trial = detail.replace('href="store-run-upload-en.html">Sign in to try', 'href="store-run-upload-en.html">Free trial').replace(HINT, '')
+page('store-detail-trial-en.html', WF_NAME, d_trial.replace('ASIDE_CONNECT', CONNECT_BTN).replace('ASIDE_PANEL', ''), user=True)
+d_used = (detail.replace('<span class="store-chip is-trial">Trial available</span>', '<span class="store-chip is-ok">Listed</span>')
+ .replace('Trial available: </b>only the first free trial is open. The scenario knowledge is compiled by AI and not yet finalized by people; if a result is wrong, you can appeal within 3 days.', 'Listed: </b>your first free trial is used up, so each run is now charged by its quote. Credits are charged only for accepted deliverables; if a result is wrong, you can appeal within 3 days.')
+ .replace('<dd>Published at full launch</dd>', '<dd>XX% (filled in after the launch evaluation)</dd>').replace('<dd>Not shown during the trial</dd>', '<dd>XX runs (placeholder)</dd>')
+ .replace(TRIAL_BOX, '<div class="store-buy__trial"><span>First free trial</span><b>Used up</b></div>')
+ .replace('href="store-run-upload-en.html">Sign in to try', 'href="store-run-upload-paid-en.html">Use').replace(HINT, ''))
+page('store-detail-used-en.html', WF_NAME, d_used.replace('ASIDE_CONNECT', CONNECT_BTN).replace('ASIDE_PANEL', ''), user=True)
+
+# ---------- Detail in preparation: Viral video remake ----------
+prep = ('<main id="main" class="page"><div class="store-crumb"><a href="store-en.html">Sage Store</a><span aria-hidden="true">/</span><a href="#">Social and ad creatives</a><span aria-hidden="true">/</span><span>Viral video remake</span></div>'
+ '<div class="store-detail"><div>'
+ '<div class="store-title"><h1>Viral video remake</h1><span class="store-chip is-prep">In preparation</span></div>'
+ '<p class="store-lead">Give a viral video link from a marketing platform and your product details; get an ad video for your product that follows the original video’s structure.</p>PREP_STATUS'
+ '<section class="store-sec"><h2>Outcome unit and price</h2><dl class="store-kv"><div><dt>Outcome unit</dt><dd>One video</dd></div><div><dt>Cost per run</dt><dd>300 credits / video (placeholder price)</dd></div><div><dt>Pricing type</dt><dd>Per deliverable</dd></div></dl></section>'
+ '<section class="store-sec"><h2>What you provide</h2><ul><li>A reference video link: you have the right to use it, or you only borrow its structure</li><li>Product images, details and main selling points</li><li>Ad platform and language</li><li>Remake scenario (pick one): product shots, brand film, influencer remix, live-action footage, brand vlog</li></ul><p class="store-small" style="margin-top:8px">Before you pay, we check that the link opens and that its length is within the supported range.</p></section>'
+ '<section class="store-sec"><h2>Deliverable</h2><p>One video that follows the reference video’s structure with every frame remade (MP4, 9:16 by default), plus a storyboard and structure notes. A sample comes with the trial.</p></section>'
+ '<section class="store-sec"><h2>Outcome definition</h2><div class="store-four"><div><span>One run</span><p>One remade video</p></div><div><span>Not charged</span><p>The reference link won’t open or its length is out of range, so it’s returned; or the video won’t play or its length is wrong</p></div><div><span>Usage rights</span><p>You confirm you may use the reference video, or you only borrow its structure; every frame is remade</p></div><div><span>How to appeal</span><p>Appeal on the result page within 3 days of delivery; we reply within 2 business days</p></div></div></section>'
+ '<section class="store-sec"><h2>Related workflow</h2><div class="store-two"><div><span>Product storyboard · In preparation</span><p>From product details and selling points only, deliver a full video kit: storyboard with reference frames, six product views and a 15s video</p><small>Shares one video engine with Viral video remake</small></div></div></section>'
+ '<section class="store-sec"><h2>What it doesn’t do</h2><p>It doesn’t copy or cut footage from the original video.</p></section>'
+ '<section class="store-sec" style="border:0"><h2>Source</h2><p>Video engine (SV-Agent), shared with Product storyboard</p></section>'
+ '</div><aside class="store-aside"><div class="store-buy"><div class="store-buy__price"><b>300 credits</b><span>/ video · placeholder price</span></div>'
+ '<p class="store-buy__note">In preparation: no trial, quotes or AI tool connection yet.<br>Register interest and we’ll let you know when it’s listed.</p>PREP_BTN</div></aside></div></main>')
+PREP_STATUS = '<div class="store-status"><img src="icons/info-circle.svg" alt=""><span><b style="color:#202b38;font-weight:500">In preparation: </b>you can’t try it or get a quote yet. Register interest and we’ll let you know when it’s listed.</span></div>'
+PREP_DONE = '<div class="store-status"><img src="icons/check2.svg" alt=""><span><b style="color:#202b38;font-weight:500">Your request has been recorded. </b>This workflow is in preparation; we’ll let you know when it’s listed.</span></div>'
+page('store-detail-prep-en.html', 'Viral video remake', prep.replace('PREP_STATUS', PREP_STATUS).replace('PREP_BTN', '<a class="button primary" href="store-detail-prep-done-en.html">Register interest</a><p class="store-buy__hint">If you’re not signed in, sign in first and you’ll come back here to finish.</p>'))
+page('store-detail-prep-done-en.html', 'Viral video remake', prep.replace('PREP_STATUS', PREP_DONE).replace('PREP_BTN', '<span class="button secondary is-done" aria-disabled="true"><img src="icons/check2.svg" alt="">Interest registered</span><p class="store-buy__hint">We’ll let you know when it’s listed.</p>'), user=True)
+
 # ---------- MP03 Run + MP08 Result ----------
 STEPS = ['Upload', 'Confirm quote', 'Review', 'Deliver & accept']
 def steps(cur):
@@ -131,13 +161,13 @@ def steps(cur):
         out.append('<div class="' + cls + '"><i>' + ('✓' if i < cur else str(i + 1)) + '</i>' + s + '</div>')
     return '<div class="store-steps">' + ''.join(out) + '</div>'
 
-def runhead(sub):
+def runhead(sub, trial=True):
     return ('<div class="store-crumb"><a href="store-en.html">Sage Store</a><span aria-hidden="true">/</span><a href="store-detail-en.html">' + WF_NAME + '</a><span aria-hidden="true">/</span><span>' + sub + '</span></div>'
-            '<div class="store-title is-run" style="margin-bottom:20px"><h1>' + WF_NAME + '</h1><span class="store-chip is-free">First free trial</span></div>')
+            '<div class="store-title is-run" style="margin-bottom:20px"><h1>' + WF_NAME + '</h1>' + ('<span class="store-chip is-free">First free trial</span>' if trial else '') + '</div>')
 
-def thumbs(caps=None, sel=-1, pins=False):
+def thumbs(caps=None, sel=-1, pins=False, count=5):
     out = []
-    for i, (src, n) in enumerate(zip(IMG, NAMES)):
+    for i, (src, n) in enumerate(zip(IMG[:count], NAMES[:count])):
         p = ''
         if pins and i == 0:
             p = '<span class="store-pin" style="left:6%;top:6%">1</span><span class="store-pin" style="right:6%;bottom:6%">2</span>'
@@ -177,8 +207,34 @@ page('store-run-running-en.html', 'Reviewing', running, user=True)
 crows = ''.join('<div><div class="store-pic"><img src="' + s + '" alt=""></div><div>' + n + '</div><span>' + st + '</span></div>' for s, n, st in zip(IMG, NAMES, ['Done · report delivered', 'Done · report delivered', 'Cancelled · not charged', 'Cancelled · not charged', 'Cancelled · not charged']))
 cancelled = ('<main id="main" class="page">' + runhead('Web run') + steps(3) + '<div class="store-run"><div class="store-panel"><div class="store-panel__head"><div><h2>Cancelled · 2/5 reviewed</h2><p>Review stopped as you asked. The 2 reviewed images (main-01, main-02) are still delivered with reports and charged if accepted; the 3 not yet reviewed are not charged, and the reserved credits have been returned.</p></div><div class="store-panel__tools"><span class="store-chip is-prep">Cancelled · 2 delivered</span></div></div><div class="store-panel__body">'
  '<div class="store-runlist" style="margin-top:0">' + crows + '</div>'
- '</div><div class="store-panel__foot"><span class="grow">This was a first free trial, so no credits are charged</span><a class="button secondary" href="store-run-upload-en.html">Review another batch</a><a class="button primary" href="#">View 2 reports</a></div></div>' + side_account() + '</div></main>')
+ '</div><div class="store-panel__foot"><span class="grow">This was a first free trial, so no credits are charged</span><a class="button secondary" href="store-run-upload-en.html">Review another batch</a><a class="button primary" href="store-run-cancelled-report-en.html">View 2 reports</a></div></div>' + side_account() + '</div></main>')
 page('store-run-cancelled-en.html', 'Cancelled', cancelled, user=True)
+
+# 13.2 states on a paid run: the first free trial is used up, 10 credits / image (placeholder price).
+def side_paid(balance):
+    return ('<aside class="store-aside"><div class="store-panel"><div class="store-panel__body"><h3 style="font-size:16px;font-weight:500;color:#202b38">Balance</h3>'
+            '<div class="store-count"><b>' + balance + '</b><span>credits</span></div><p class="store-small">Same credits wallet as Sage</p><a class="store-balance-link" href="billing-en.html#credits">View balance and top-ups<img src="icons/chevron-right.svg" alt=""></a>'
+            '<ul class="store-checks"><li><img src="icons/check2.svg" alt="">First free trial used up; this run is charged at 10 credits / image (placeholder price)</li><li><img src="icons/check2.svg" alt="">Credits are charged only for accepted deliverables; failed runs are free, and a cancelled run is charged only for accepted images already reviewed</li><li><img src="icons/check2.svg" alt="">Appeal within 3 days of delivery</li></ul></div></div></aside>')
+
+short = ('<main id="main" class="page">' + runhead('Web run', trial=False) + steps(1) + '<div class="store-run"><div class="store-panel"><div class="store-panel__head"><div><h2>Confirm the quote</h2><p>Your balance does not cover this quote; top up to start the review</p></div></div><div class="store-panel__body">'
+ '<dl class="store-quote"><dt>Deliverable</dt><dd>One review report per image, plus a summary sheet</dd>'
+ '<dt>Basis</dt><dd>Content review rule base v0.3 (scenario knowledge compiled by AI, not yet finalized by people) · No company knowledge attached; the platform general standard applies</dd>'
+ '<dt>Estimated cost</dt><dd>50 credits, at most 50 credits (10 credits / image × 5 images · placeholder price)</dd>'
+ '<dt>Credits</dt><dd>Same credits wallet as Sage · Balance 20 credits<small>Credits are charged only for accepted deliverables; you can appeal within 3 days of delivery</small></dd>'
+ '<dt>Quote valid</dt><dd>30 minutes</dd></dl>'
+ '<div class="store-status is-warn"><img src="icons/info-circle.svg" alt=""><span><b style="font-weight:500">Not enough credits: this needs 50 credits and the balance is 20.</b> Come back to this page after topping up; the quote is valid for 30 minutes.</span></div>'
+ '</div><div class="store-panel__foot"><span class="grow">The review cannot start until your balance covers the quote; getting a quote is free</span><a class="button secondary" href="store-run-upload-en.html">Go back and edit</a><a class="button primary" href="billing-en.html#credits">Top up</a></div></div>' + side_paid('20') + '</div></main>')
+page('store-run-short-en.html', 'Not enough credits', short, user=True)
+
+frows = ''.join('<div><div class="store-pic"><img src="' + s + '" alt=""></div><div>' + n + '</div><span>Not finished · not charged</span></div>' for s, n in zip(IMG, NAMES))
+failed = ('<main id="main" class="page">' + runhead('Web run', trial=False) + steps(2) + '<div class="store-run"><div class="store-panel"><div class="store-panel__head"><div><h2>Run failed · no results</h2><p>The review service did not respond, so none of the 5 images were reviewed and no reports are delivered. The 50 reserved credits have been returned in full.</p></div><div class="store-panel__tools"><span class="store-chip is-bad">Run failed</span></div></div><div class="store-panel__body">'
+ '<div class="store-runlist" style="margin-top:0">' + frows + '</div>'
+ '</div><div class="store-panel__foot"><span class="grow">Retry starts again with the same images and settings and reserves 50 credits again</span><a class="button secondary" href="store-detail-en.html">Back to details</a><a class="button primary" href="store-run-running-en.html">Retry</a></div></div>' + side_paid('4,200') + '</div></main>')
+page('store-run-failed-en.html', 'Run failed', failed, user=True)
+
+upload_paid = (upload.replace(runhead('Web run'), runhead('Web run', trial=False)).replace(side_account(), side_paid('20'))
+ .replace('href="store-run-quote-en.html"', 'href="store-run-short-en.html"').replace('href="store-detail-en.html">Back to details', 'href="store-detail-used-en.html">Back to details'))
+page('store-run-upload-paid-en.html', 'Upload', upload_paid, user=True)
 
 def finding(no, cls, title, basis, cat, verdict, vcls):
     return ('<div class="store-find"><i class="' + cls + '">' + no + '</i><div><b>' + title + '</b><small>' + basis + '</small></div><span class="store-find__meta">' + cat + '<span class="store-chip ' + vcls + '">' + verdict + '</span></span></div>')
@@ -219,4 +275,18 @@ page('store-run-appeal-en.html', 'Appeal', delivered, user=True, extra=appeal_di
 
 appealed = ('<main id="main" class="page">' + runhead('Result') + steps(3) + '<div class="store-run"><div>' + report + '</div><aside class="store-aside">' + settle(True) + '</aside></div></main>')
 page('store-run-appealed-en.html', 'Under appeal', appealed, user=True)
+
+report2 = ('<div class="store-panel"><div class="store-panel__head"><div><h2>Content review report · 2 images</h2><p>' + WF_NAME + ' · Run cancelled; the 2 reviewed images are delivered · Delivered Dec 2, 10:42</p></div><div class="store-panel__tools"><span class="store-chip is-unknown">Fail 2</span><a class="button secondary" href="#">Download summary</a></div></div><div class="store-panel__body">'
+ '<div class="store-dims"><span>Legal <b class="has">1</b></span><span>Wording <b class="has">1</b></span><span>Platform rules <b>0</b></span><span>Design basics <b>0</b></span><span>North American culture <b>Not covered yet</b></span></div>'
+ + thumbs(['<b>2 issues</b>', '<span>Pass</span>'], sel=0, pins=True, count=2) +
+ '<div class="store-finds">'
+ + finding('1', '', 'Main image claims “medical grade” without proof of certification', 'main-01 · Basis: scenario rule LG-012 · platform rules', 'Legal', 'Fail', 'is-bad')
+ + finding('2', '', '“100% painless” is an absolute claim', 'main-01 · Basis: scenario rule WD-031', 'Wording', 'Fail', 'is-bad')
+ + '</div><div class="store-report__foot"><a class="store-fold" href="#">Show 9 passed items<img src="icons/chevron-down.svg" alt=""></a><span>Based on the platform rule base; not legal advice</span></div></div></div>')
+settle2 = ('<div class="store-panel store-settle"><div class="store-panel__body"><h3>Delivery and appeal</h3><p class="store-small">First free trial · no credits charged<br>Appeal by Dec 5, 10:42</p>'
+ '<ul class="store-checks"><li><img src="icons/check2.svg" alt="">Run cancelled: one review report delivered for each of main-01 and main-02; the 3 images not reviewed are not charged</li><li><img src="icons/check2.svg" alt="">Basis: content review rule base v0.3 · no company knowledge · 0 overrides</li></ul>'
+ '<div style="margin-top:18px"><a class="button primary" href="#">Accept delivery</a><a class="button secondary" href="#">Appeal</a></div>'
+ '<p class="store-small" style="margin-top:10px">Accepting ends the appeal period early</p></div></div>'
+ '<div class="store-next"><a href="store-run-upload-en.html"><div>Review another batch<span>10 credits / image · balance 4,200 credits</span></div><img src="icons/chevron-right.svg" alt=""></a></div>')
+page('store-run-cancelled-report-en.html', 'Review result', '<main id="main" class="page">' + runhead('Result') + steps(3) + '<div class="store-run"><div>' + report2 + '</div><aside class="store-aside">' + settle2 + '</aside></div></main>', user=True)
 print('done')

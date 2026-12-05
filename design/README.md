@@ -6,7 +6,7 @@ Runnable design prototypes for the Sage Store web pages and App screens. Not pro
 
 ## 网页 / Web (`web/`)
 
-- `pages/`：Store 页面（store-*.html）与账户区页面（account-*.html），中英各 33 页。`billing.css`、`content-pages.css`、`site-shell.js`、`redesign.css`、`experience.css`、`icons/` 复制自 Sage-2.0 官网（feat/billing-accounts aecc23c），只为让设计稿独立打开；指向官网其他页面的链接在这里打不开。
+- `pages/`：Store 页面（store-*.html）与账户区页面（account-*.html），中英各 44 页。`billing.css`、`content-pages.css`、`site-shell.js`、`redesign.css`、`experience.css`、`icons/` 复制自 Sage-2.0 官网（feat/billing-accounts aecc23c），只为让设计稿独立打开；指向官网其他页面的链接在这里打不开。
 - `gen/`：页面生成器。`gen_store.py`、`gen_store_en.py` 生成 Store 页，`gen_console.py` 生成 MP04/MP05/MP10 与账户区页。改设计时改生成器再重生成，不手改页面：
 
   ```sh
@@ -15,7 +15,7 @@ Runnable design prototypes for the Sage Store web pages and App screens. Not pro
 
   设 `STORE_OUT=<目录>` 可输出到别处。
 - 预览：`cd design/web && python3 -m http.server 8765 --bind 127.0.0.1`，打开 http://127.0.0.1:8765/pages/store.html 。
-- 版面检查（孤字、截断、溢出）：`PLAYWRIGHT_MODULE=<playwright 路径> node qa/qa.cjs "$(cat qa/qa_web_args.json)"`，132 项；加 `NATURAL=1` 再跑一遍。
+- 版面检查（孤字、截断、溢出）：`PLAYWRIGHT_MODULE=<playwright 路径> node qa/qa.cjs "$(cat qa/qa_web_args.json)"`，176 项；加 `NATURAL=1` 再跑一遍。
 
 真实账户区的入口（API Key、运行记录、待验收与申诉、用量页签）在 Sage-2.0 仓开发，Store 服务接入前显示"尚未接入"空态。
 

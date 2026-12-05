@@ -15,7 +15,7 @@ WF = [
       one='按你给的来源和条件采集电商平台与社媒的公开数据，交付结构化数据集，每条带出处', unit='每条有效记录', price='1 credit', free=''),
  dict(id='ad-diagnosis', name='广告诊断', src='AD Agent 与广告域知识库', st='prep', scene='存量增长与促销 · 广告投放监控与复盘',
       one='读取 Meta、TikTok 广告报表，按广告域知识库的诊断方法找出问题，给出调整建议', unit='每份报告', price='200 credits', free=''),
- dict(id='viral-remake', name='爆款复刻', src='视频引擎（SV-Agent）', st='prep', scene='内容与社媒 · 社媒与广告素材',
+ dict(id='viral-remake', href='store-detail-prep.html', name='爆款复刻', src='视频引擎（SV-Agent）', st='prep', scene='内容与社媒 · 社媒与广告素材',
       one='给一条爆款视频链接和自己的商品资料，按原视频结构复刻一条自己商品的投放视频', unit='每条视频', price='300 credits', free=''),
 ]
 
@@ -67,7 +67,7 @@ def chip_status(st):
 
 def card(w):
     free = ('<span class="store-chip is-free">' + w['free'] + '</span>') if w['st'] == 'trial' else '<span class="store-chip">可登记需求</span>'
-    return ('<a class="store-card" href="store-detail.html"><div class="store-card__top"><div><h2>' + w['name'] + '</h2><div class="store-card__src">' + w['src'] + '</div></div>' + chip_status(w['st']) + '</div>'
+    return ('<a class="store-card" href="' + w.get('href', 'store-detail.html') + '"><div class="store-card__top"><div><h2>' + w['name'] + '</h2><div class="store-card__src">' + w['src'] + '</div></div>' + chip_status(w['st']) + '</div>'
             '<p>' + w['one'] + '</p><div class="store-card__price"><b>' + per_unit(w) + '</b><small>占位价</small></div>'
             '<div class="store-card__meta">' + free + '<span class="store-chip">' + w['scene'] + '</span></div></a>')
 
@@ -124,6 +124,38 @@ CONNECT_PANEL = ('<div class="store-connect"><div class="store-connect__head"><b
 page('store-detail.html', '工业级内容审核', detail.replace('ASIDE_CONNECT', CONNECT_BTN).replace('ASIDE_PANEL', ''))
 page('store-detail-copied.html', '工业级内容审核', detail.replace('ASIDE_CONNECT', CONNECT_DONE).replace('ASIDE_PANEL', CONNECT_PANEL))
 
+# PRD 13.1-1 button states. Signed in with the first trial unused: "免费试用". "使用" only exists once a workflow is listed
+# and its first trial is used, so that page previews the listed state (eval numbers are placeholders).
+HINT = '<p class="store-buy__hint">没有 Sage 账号？登录页可直接注册。</p>'
+TRIAL_BOX = '<div class="store-buy__trial"><span>首次免费试用</span><b>5 张图</b></div>'
+d_trial = detail.replace('href="store-run-upload.html">登录后试用', 'href="store-run-upload.html">免费试用').replace(HINT, '')
+page('store-detail-trial.html', '工业级内容审核', d_trial.replace('ASIDE_CONNECT', CONNECT_BTN).replace('ASIDE_PANEL', ''), user=True)
+d_used = (detail.replace('<span class="store-chip is-trial">可试用</span>', '<span class="store-chip is-ok">已上架</span>')
+ .replace('可试用：</b>只开放首次免费试用。场景知识为 AI 整理，尚未人工定稿；结论有误可在 3 天内申诉。', '已上架：</b>首次免费试用已用完，之后每次按报价计费；交付合格才扣 credits，结论有误<span class="store-nw">可在 3 天内申诉。</span>')
+ .replace('<dd>正式上架时公布</dd>', '<dd>XX%（上架评测后填写）</dd>').replace('<dd>试用期间不展示</dd>', '<dd>XX 次（占位）</dd>')
+ .replace(TRIAL_BOX, '<div class="store-buy__trial"><span>首次免费试用</span><b>已用完</b></div>')
+ .replace('href="store-run-upload.html">登录后试用', 'href="store-run-upload-paid.html">使用').replace(HINT, ''))
+page('store-detail-used.html', '工业级内容审核', d_used.replace('ASIDE_CONNECT', CONNECT_BTN).replace('ASIDE_PANEL', ''), user=True)
+
+# ---------- 筹备中详情：爆款复刻（PRD 8.6，13.2“工作流筹备中”） ----------
+prep = ('<main id="main" class="page"><div class="store-crumb"><a href="store.html">Sage Store</a><span aria-hidden="true">/</span><a href="#">社媒与广告素材</a><span aria-hidden="true">/</span><span>爆款复刻</span></div>'
+ '<div class="store-detail"><div>'
+ '<div class="store-title"><h1>爆款复刻</h1><span class="store-chip is-prep">筹备中</span></div>'
+ '<p class="store-lead">给一条营销平台上的爆款视频链接和自己的商品资料，按原视频的结构，复刻一条自己商品的投放视频。</p>PREP_STATUS'
+ '<section class="store-sec"><h2>结果单位与价格</h2><dl class="store-kv"><div><dt>结果单位</dt><dd>每条视频</dd></div><div><dt>每次消耗</dt><dd>300 credits / 条视频（占位价）</dd></div><div><dt>计价类型</dt><dd>按交付物</dd></div></dl></section>'
+ '<section class="store-sec"><h2>需要你提供</h2><ul><li>参考视频链接：你对它有使用权，或只借鉴结构</li><li>商品图片和资料、主卖点</li><li>投放平台、语言</li><li>复刻场景（选一个）：商品直拍、品牌宣传片、网红二创、实拍素材生成、品牌VLOG</li></ul><p class="store-small" style="margin-top:8px">付款前会先检查链接能否打开、时长是否在支持范围内。</p></section>'
+ '<section class="store-sec"><h2>交付物</h2><p>一条按参考视频结构、画面全部重做的视频（MP4，默认 9:16），附故事板与结构说明。样例在<span class="store-nw">开放试用时提供。</span></p></section>'
+ '<section class="store-sec"><h2>结果定义</h2><div class="store-four"><div><span>算一次</span><p>一条复刻好的视频</p></div><div><span>不收费</span><p>参考链接打不开或时长超出范围被退回；<span class="store-nw">视频无法播放或时长不符</span></p></div><div><span>使用权</span><p>你确认对参考视频有使用权，或只借鉴结构；画面全部重做</p></div><div><span>怎么申诉</span><p>交付后 3 天内在结果页申诉，2 个工作日内答复</p></div></div></section>'
+ '<section class="store-sec"><h2>相关工作流</h2><div class="store-two"><div><span>商品分镜 · 筹备中</span><p>只给商品资料和卖点，交付一整套商品视频素材：故事板与参考画面、产品六视图、15s 视频</p><small>与爆款复刻共用一个视频引擎</small></div></div></section>'
+ '<section class="store-sec"><h2>不做什么</h2><p>不搬运、不剪辑原视频素材。</p></section>'
+ '<section class="store-sec" style="border:0"><h2>来源</h2><p>视频引擎（SV-Agent），与商品分镜共用</p></section>'
+ '</div><aside class="store-aside"><div class="store-buy"><div class="store-buy__price"><b>300 credits</b><span>/ 条视频 · 占位价</span></div>'
+ '<p class="store-buy__note">筹备中，暂不能试用、报价或接入 AI 工具。<br>登记需求后，上架时通知你。</p>PREP_BTN</div></aside></div></main>')
+PREP_STATUS = '<div class="store-status"><img src="icons/info-circle.svg" alt=""><span><b style="color:#202b38;font-weight:500">筹备中：</b>暂不能试用或报价。可以先登记需求，上架时通知你。</span></div>'
+PREP_DONE = '<div class="store-status"><img src="icons/check2.svg" alt=""><span><b style="color:#202b38;font-weight:500">已记录你的需求。</b>这个工作流正在准备，上架时通知你。</span></div>'
+page('store-detail-prep.html', '爆款复刻', prep.replace('PREP_STATUS', PREP_STATUS).replace('PREP_BTN', '<a class="button primary" href="store-detail-prep-done.html">登记需求</a><p class="store-buy__hint">未登录时先登录，登录后回到这一页完成登记。</p>'))
+page('store-detail-prep-done.html', '爆款复刻', prep.replace('PREP_STATUS', PREP_DONE).replace('PREP_BTN', '<span class="button secondary is-done" aria-disabled="true"><img src="icons/check2.svg" alt="">已登记需求</span><p class="store-buy__hint">上架时通知你。</p>'), user=True)
+
 # ---------- MP03 运行 + MP08 结果 ----------
 STEPS = ['上传资料', '确认报价', '逐张审核', '交付与验收']
 def steps(cur):
@@ -133,13 +165,13 @@ def steps(cur):
         out.append('<div class="' + cls + '"><i>' + ('✓' if i < cur else str(i + 1)) + '</i>' + s + '</div>')
     return '<div class="store-steps">' + ''.join(out) + '</div>'
 
-def runhead(sub):
+def runhead(sub, trial=True):
     return ('<div class="store-crumb"><a href="store.html">Sage Store</a><span aria-hidden="true">/</span><a href="store-detail.html">工业级内容审核</a><span aria-hidden="true">/</span><span>' + sub + '</span></div>'
-            '<div class="store-title is-run" style="margin-bottom:20px"><h1>工业级内容审核</h1><span class="store-chip is-free">首次免费试用</span></div>')
+            '<div class="store-title is-run" style="margin-bottom:20px"><h1>工业级内容审核</h1>' + ('<span class="store-chip is-free">首次免费试用</span>' if trial else '') + '</div>')
 
-def thumbs(caps=None, sel=-1, pins=False):
+def thumbs(caps=None, sel=-1, pins=False, count=5):
     out = []
-    for i, (src, n) in enumerate(zip(IMG, NAMES)):
+    for i, (src, n) in enumerate(zip(IMG[:count], NAMES[:count])):
         p = ''
         if pins and i == 0:
             p = '<span class="store-pin" style="left:6%;top:6%">1</span><span class="store-pin" style="right:6%;bottom:6%">2</span>'
@@ -179,8 +211,35 @@ page('store-run-running.html', '审核中', running, user=True)
 crows = ''.join('<div><div class="store-pic"><img src="' + s + '" alt=""></div><div>' + n + '</div><span>' + st + '</span></div>' for s, n, st in zip(IMG, NAMES, ['已完成 · 交付报告', '已完成 · 交付报告', '已取消 · 不计费', '已取消 · 不计费', '已取消 · 不计费']))
 cancelled = ('<main id="main" class="page">' + runhead('网页运行') + steps(3) + '<div class="store-run"><div class="store-panel"><div class="store-panel__head"><div><h2>已取消 · 审完 2/5 张</h2><p>已按你的要求停止审核。审完的 2 张（主图-01、主图-02）照常交付报告，按合格计费；没审的 3 张不计费，预留的 credits 已退回。</p></div><div class="store-panel__tools"><span class="store-chip is-prep">已取消 · 交付 2 张</span></div></div><div class="store-panel__body">'
  '<div class="store-runlist" style="margin-top:0">' + crows + '</div>'
- '</div><div class="store-panel__foot"><span class="grow">本次是首次免费试用，实际不扣 credits</span><a class="button secondary" href="store-run-upload.html">再审核一批</a><a class="button primary" href="#">查看 2 份报告</a></div></div>' + side_account() + '</div></main>')
+ '</div><div class="store-panel__foot"><span class="grow">本次是首次免费试用，实际不扣 credits</span><a class="button secondary" href="store-run-upload.html">再审核一批</a><a class="button primary" href="store-run-cancelled-report.html">查看 2 份报告</a></div></div>' + side_account() + '</div></main>')
 page('store-run-cancelled.html', '已取消', cancelled, user=True)
+
+# 13.2 states on a paid run: the first free trial is used up, 10 credits / image (placeholder price).
+def side_paid(balance):
+    return ('<aside class="store-aside"><div class="store-panel"><div class="store-panel__body"><h3 style="font-size:16px;font-weight:500;color:#202b38">余额</h3>'
+            '<div class="store-count"><b>' + balance + '</b><span>credits</span></div><p class="store-small">与 Sage 同一个 credits 钱包</p><a class="store-balance-link" href="billing.html#credits">查看余额与充值<img src="icons/chevron-right.svg" alt=""></a>'
+            '<ul class="store-checks"><li><img src="icons/check2.svg" alt="">首次免费试用已用完，本次按 10 credits / 图计费（占位价）</li><li><img src="icons/check2.svg" alt="">交付合格才扣 credits；失败不扣，中途取消只按已审完的合格张数计费</li><li><img src="icons/check2.svg" alt="">交付后 3 天内可申诉</li></ul></div></div></aside>')
+
+short = ('<main id="main" class="page">' + runhead('网页运行', trial=False) + steps(1) + '<div class="store-run"><div class="store-panel"><div class="store-panel__head"><div><h2>确认报价</h2><p>余额不够这次报价，充值后才能开始审核</p></div></div><div class="store-panel__body">'
+ '<dl class="store-quote"><dt>交付物</dt><dd>每张图一份审核报告，另附汇总表</dd>'
+ '<dt>本次依据</dt><dd>内容审核规则库 v0.3（场景知识为 AI 整理，尚未完成人工定稿）· 未挂载企业知识，按平台通用规范审核</dd>'
+ '<dt>预计消耗</dt><dd>50 credits，最多 50 credits（10 credits / 图 × 5 张 · 占位价）</dd>'
+ '<dt>credits</dt><dd>与 Sage 同一个 credits 钱包 · 余额 20 credits<small>交付合格才扣 credits，交付后 3 天内可申诉</small></dd>'
+ '<dt>报价有效</dt><dd>30 分钟</dd></dl>'
+ '<div class="store-status is-warn"><img src="icons/info-circle.svg" alt=""><span><b style="font-weight:500">credits 不足，需要 50 credits，当前余额 20 credits。</b>充值后回到这一页继续，报价 30 分钟内有效。</span></div>'
+ '</div><div class="store-panel__foot"><span class="grow">余额不足时不能开始审核；获取报价不扣 credits</span><a class="button secondary" href="store-run-upload.html">返回修改</a><a class="button primary" href="billing.html#credits">去充值</a></div></div>' + side_paid('20') + '</div></main>')
+page('store-run-short.html', 'credits 不足', short, user=True)
+
+frows = ''.join('<div><div class="store-pic"><img src="' + s + '" alt=""></div><div>' + n + '</div><span>未完成 · 不计费</span></div>' for s, n in zip(IMG, NAMES))
+failed = ('<main id="main" class="page">' + runhead('网页运行', trial=False) + steps(2) + '<div class="store-run"><div class="store-panel"><div class="store-panel__head"><div><h2>运行失败 · 没有出结果</h2><p>审核服务暂时没有响应，5 张都没有审完，这次不交付报告。预留的 50 credits 已全额退回。</p></div><div class="store-panel__tools"><span class="store-chip is-bad">运行失败</span></div></div><div class="store-panel__body">'
+ '<div class="store-runlist" style="margin-top:0">' + frows + '</div>'
+ '</div><div class="store-panel__foot"><span class="grow">重试会用同样的图片和设置重新开始，重新预留 50 credits</span><a class="button secondary" href="store-detail.html">返回详情</a><a class="button primary" href="store-run-running.html">重试</a></div></div>' + side_paid('4,200') + '</div></main>')
+page('store-run-failed.html', '运行失败', failed, user=True)
+
+# "使用" on a listed workflow: same upload page, paid; balance 20 leads into the credits-short quote.
+upload_paid = (upload.replace(runhead('网页运行'), runhead('网页运行', trial=False)).replace(side_account(), side_paid('20'))
+ .replace('href="store-run-quote.html"', 'href="store-run-short.html"').replace('href="store-detail.html">返回详情', 'href="store-detail-used.html">返回详情'))
+page('store-run-upload-paid.html', '上传资料', upload_paid, user=True)
 
 def finding(no, cls, title, basis, cat, verdict, vcls):
     return ('<div class="store-find"><i class="' + cls + '">' + no + '</i><div><b>' + title + '</b><small>' + basis + '</small></div><span class="store-find__meta">' + cat + '<span class="store-chip ' + vcls + '">' + verdict + '</span></span></div>')
@@ -222,4 +281,19 @@ page('store-run-appeal.html', '申诉', delivered.replace('</main>', '</main>'),
 
 appealed = ('<main id="main" class="page">' + runhead('结果') + steps(3) + '<div class="store-run"><div>' + report + '</div><aside class="store-aside">' + settle(True) + '</aside></div></main>')
 page('store-run-appealed.html', '申诉中', appealed, user=True)
+
+# Cancelled run: only the 2 reviewed images have reports.
+report2 = ('<div class="store-panel"><div class="store-panel__head"><div><h2>内容审核报告 · 2 张图</h2><p>工业级内容审核 · 运行已取消，交付审完的 2 张 · 12月2日 10:42 交付</p></div><div class="store-panel__tools"><span class="store-chip is-unknown">不符合 2</span><a class="button secondary" href="#">下载汇总表</a></div></div><div class="store-panel__body">'
+ '<div class="store-dims"><span>法务合规 <b class="has">1</b></span><span>措辞 <b class="has">1</b></span><span>平台规则 <b>0</b></span><span>设计常识 <b>0</b></span><span>北美文化 <b>本期未覆盖</b></span></div>'
+ + thumbs(['<b>2 处</b>', '<span>符合</span>'], sel=0, pins=True, count=2) +
+ '<div class="store-finds">'
+ + finding('1', '', '主图出现“医用级”宣称，缺少资质依据', '主图-01 · 依据：场景规则 LG-012 · 平台规则', '法务合规', '不符合', 'is-bad')
+ + finding('2', '', '“100% 无痛”属绝对化用语', '主图-01 · 依据：场景规则 WD-031', '措辞', '不符合', 'is-bad')
+ + '</div><div class="store-report__foot"><a class="store-fold" href="#">展开符合的 9 项<img src="icons/chevron-down.svg" alt=""></a><span>依据平台规则库，不构成法律意见</span></div></div></div>')
+settle2 = ('<div class="store-panel store-settle"><div class="store-panel__body"><h3>交付与申诉</h3><p class="store-small">首次免费试用 · 未扣 credits<br>12月5日 10:42 前可申诉</p>'
+ '<ul class="store-checks"><li><img src="icons/check2.svg" alt="">运行已取消：主图-01、主图-02 各交付一份审核报告；没审的 3 张不计费</li><li><img src="icons/check2.svg" alt="">依据摘要：内容审核规则库 v0.3 · 未挂载企业知识 · 覆写 0 条</li></ul>'
+ '<div style="margin-top:18px"><a class="button primary" href="#">确认验收</a><a class="button secondary" href="#">申诉</a></div>'
+ '<p class="store-small" style="margin-top:10px">确认验收后申诉期提前结束</p></div></div>'
+ '<div class="store-next"><a href="store-run-upload.html"><div>再审核一批<span>10 credits / 图 · 余额 4,200 credits</span></div><img src="icons/chevron-right.svg" alt=""></a></div>')
+page('store-run-cancelled-report.html', '审核结果', '<main id="main" class="page">' + runhead('结果') + steps(3) + '<div class="store-run"><div>' + report2 + '</div><aside class="store-aside">' + settle2 + '</aside></div></main>', user=True)
 print('done')

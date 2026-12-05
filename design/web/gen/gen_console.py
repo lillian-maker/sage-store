@@ -203,21 +203,21 @@ def acct_nav(fn):
             '<details class="sage-account-menu"><summary>李琳</summary><div class="sage-account-panel"><a href="' + F('profile') + '">' + T('个人设置', 'Personal settings') + '</a><button type="button">' + T('退出登录', 'Sign out') + '</button></div></details>'
             '<a class="r-button small" href="' + F('download') + '" data-app-soon>' + T('下载', 'Download') + '</a></div></header>')
 
-def aside(cur, context):
+def aside(cur, context, biz=False):
     items = [('information', 'person', T('个人信息', 'Personal information'), F('profile')), ('usage', 'file-earmark-text', T('用量明细', 'Usage details'), F('account-usage')),
              ('billing', 'credit-card', T('我的账单', 'My bills'), F('billing')), ('organization', 'people', T('企业管理', 'Business management'), F('profile') + '#organization'),
              ('security', 'shield-lock', T('安全设置', 'Security'), F('profile') + '#security'), ('keys', 'lock', T('API Key', 'API keys'), F('account-keys')),
              ('runs', 'list-check', T('运行记录', 'Runs'), F('account-runs')), ('review', 'clipboard-check', T('待验收与申诉', 'Acceptance & appeals'), F('account-review'))]
     ctx = ''
     if context:
-        ctx = ('<section class="account-context" aria-label="' + T('计费账户', 'Billing account') + '"><label for="acct-select">' + T('当前计费账户', 'Current billing account') + '</label><select id="acct-select"><option>' + T('李琳 · 个人', '李琳 · Personal') + '</option><option>' + T('众妙之门 · 企业', '众妙之门 · Business') + '</option></select></section>')
+        ctx = ('<section class="account-context" aria-label="' + T('计费账户', 'Billing account') + '"><label for="acct-select">' + T('当前计费账户', 'Current billing account') + '</label><select id="acct-select"><option>' + T('李琳 · 个人', '李琳 · Personal') + '</option><option' + (' selected' if biz else '') + '>' + T('众妙之门 · 企业', '众妙之门 · Business') + '</option></select></section>')
     out = ''
     for key, ic, label, href in items:
         badge = '<span class="acct-badge" aria-label="' + T('3 个待验收', '3 awaiting acceptance') + '">3</span>' if key == 'review' else ''
         out += '<a href="' + href + '"' + (' aria-current="page"' if key == cur else '') + '><img src="icons/' + ic + '.svg" width="20" height="20" alt=""><span>' + label + '</span>' + badge + '</a>'
     return '<aside aria-label="' + T('个人设置导航', 'Personal settings navigation') + '">' + ctx + out + '</aside>'
 
-def acct_page(name, cur, title, content, context=True, extra=''):
+def acct_page(name, cur, title, content, context=True, extra='', biz=False):
     fn = F(name)
     en = LANG == 'en'
     alt = SEN['alternates'](fn) if en else SZH['alternates'](fn, False)
@@ -226,7 +226,7 @@ def acct_page(name, cur, title, content, context=True, extra=''):
             '<link rel="stylesheet" href="redesign.css"><link rel="stylesheet" href="experience.css"><link rel="stylesheet" href="content-pages.css"><link rel="stylesheet" href="store.css"><link rel="stylesheet" href="account.css">'
             '<script src="site-shell.js" defer></script><script src="store-shell.js" defer></script></head>'
             '<body class="sage-page page-profile acct">' + acct_nav(fn) +
-            '<main id="main" class="sage-profile"><div class="sage-profile-layout">' + aside(cur, context) + '<section class="sage-profile-card" aria-labelledby="profile-title">' + content + '</section></div></main>'
+            '<main id="main" class="sage-profile"><div class="sage-profile-layout">' + aside(cur, context, biz) + '<section class="sage-profile-card" aria-labelledby="profile-title">' + content + '</section></div></main>'
             + extra + SZH['LANG_FRAGMENT'].replace('${name}', name) + '</body></html>')
     open(os.path.join(OUT, fn), 'w', encoding='utf-8').write(html)
 
@@ -242,8 +242,10 @@ def dialog(did, title, sub, body, foot, closable=True):
 
 # ---------------------------------------------------------------- MP06 API keys
 def keys_pages():
-    budget = lambda used, pct: ('<div class="acct-budget"><div class="acct-budget__row"><div><b>' + T('账户月度总预算', 'Monthly total budget for this account') + '</b><small>' + T('所有 Key 本月实际扣费合计；用完后所有 Key 的报价都会被拦截', 'All keys’ actual charges this month; when it runs out, every key’s quotes are blocked') + '</small></div>'
-                                '<div class="acct-budget__num"><b>' + used + '</b><span> / 2,000 credits</span>' + link(T('调整', 'Adjust')) + '</div></div><div class="acct-bar"><i style="width:' + pct + '"></i></div></div>')
+    def budget(used, pct, total='2,000', full=False):
+        warn = ('<div class="store-status is-warn">' + icon('info-circle') + '<span>' + T('账户本月总预算已用完（' + used + ' / ' + total + ' credits），所有 Key 的报价都会被拦截，调高总预算后恢复。', 'This account has used its monthly total budget (' + used + ' / ' + total + ' credits). Quotes from every key are blocked until you raise it.') + ' ' + link(T('调整总预算', 'Adjust total budget')) + '</span></div>') if full else ''
+        return ('<div class="acct-budget"><div class="acct-budget__row"><div><b>' + T('账户月度总预算', 'Monthly total budget for this account') + '</b><small>' + T('所有 Key 本月实际扣费合计；用完后所有 Key 的报价都会被拦截', 'All keys’ actual charges this month; when it runs out, every key’s quotes are blocked') + '</small></div>'
+                '<div class="acct-budget__num"><b>' + used + '</b><span> / ' + total + ' credits</span>' + link(T('调整', 'Adjust')) + '</div></div><div class="acct-bar' + (' is-warn' if full else '') + '"><i style="width:' + pct + '"></i></div>' + warn + '</div>')
     actions = btn(T('复制一句提示词', 'Copy the one-line prompt'), '#', 'secondary') + btn(T('新建 Key', 'New key'), F('account-keys-new'))
     lead = T('每个 AI 工具一把 Key，最多 20 把。完整 Key 只在创建时显示一次。', 'One key per AI tool, up to 20. The full key is shown only once, when it is created.')
     K = [
@@ -257,7 +259,7 @@ def keys_pages():
         warn = ('<small class="acct-key__warn ' + k.get('wcls', '') + '">' + k['warn'] + '</small>') if k['warn'] else ''
         return ('<a class="acct-key" href="' + F('account-keys') + '"' + (' aria-current="true"' if k.get('cur') else '') + '><div class="acct-key__top"><b>' + k['n'] + '</b>' + chip(k['st'][1], k['st'][0] or 'is-ok') + '</div>' + mono(k['k']) +
                 '<div class="acct-key__meta"><span>' + T('本月 ', 'This month ') + k['used'] + ' credits</span><span>' + k['last'] + '</span></div><div class="acct-bar is-thin' + (' is-warn' if k.get('wcls') == 'is-warn' else '') + '"><i style="width:' + k['pct'] + '"></i></div>' + warn + '</a>')
-    audit = table([T('时间', 'Time'), T('工具', 'Tool'), T('运行编号', 'Run'), T('来源 IP', 'Source IP'), 'credits'], [
+    audit = lambda first=None: table([T('时间', 'Time'), T('工具', 'Tool'), T('运行编号', 'Run'), T('来源 IP', 'Source IP'), 'credits'], ([first] if first else []) + [
         [T('12月2日 11:05', 'Dec 2, 11:05'), mono('sage.run'), 'R20261202-0045', '203.0.113.24', T('预留 150', 'Reserved 150')],
         [T('12月2日 11:04', 'Dec 2, 11:04'), mono('sage.quote'), '—', '203.0.113.24', '0'],
         [T('12月2日 10:42', 'Dec 2, 10:42'), mono('sage.get_run'), 'R20261130-0019', '203.0.113.24', '0'],
@@ -265,15 +267,32 @@ def keys_pages():
     ])
     wf = ''.join('<span class="store-opt sq' + (' is-on' if i == 0 else ' is-off') + '"' + ('' if i == 0 else ' aria-disabled="true"') + '><i></i>' + n + ('' if i == 0 else ' ' + chip(T('筹备中', 'In preparation'))) + '</span>'
                  for i, n in enumerate([WFN(), T('商品分镜', 'Product storyboard'), T('外部数据采集', 'External data collection'), T('广告诊断', 'Ad diagnosis')]))
-    detail = ('<div class="acct-detail"><div class="acct-detail__head"><div><h3>Claude</h3>' + mono(KEY_CLAUDE) + '<small>' + T('12月1日由李琳授权 · 2027年3月1日到期', 'Authorized by 李琳 on Dec 1 · expires Mar 1, 2027') + '</small></div>'
+    detail = lambda used_txt=T('320 credits（64%）· 另有 150 credits 预留中', '320 credits (64%) · 150 credits reserved'), pct='64%', bar_cls='', note='', first=None: ('<div class="acct-detail"><div class="acct-detail__head"><div><h3>Claude</h3>' + mono(KEY_CLAUDE) + '<small>' + T('12月1日由李琳授权 · 2027年3月1日到期', 'Authorized by 李琳 on Dec 1 · expires Mar 1, 2027') + '</small></div>'
               '<div class="acct-actions">' + btn(T('轮换', 'Rotate'), F('account-keys-rotate'), 'secondary') + btn(T('吊销', 'Revoke'), F('account-keys-revoke'), 'danger') + '</div></div>'
               '<section><div class="acct-sec-head"><h4>' + T('范围', 'Scope') + '</h4>' + link(T('编辑', 'Edit')) + '</div><dl class="acct-kv"><dt>' + T('可用工作流', 'Workflows') + '</dt><dd>' + WFN() + '</dd><dt>' + T('可读企业知识库', 'Company knowledge') + '</dt><dd>' + T('不读取 · 即将支持', 'None · coming soon') + '</dd></dl></section>'
               '<section><div class="acct-sec-head"><h4>' + T('预算', 'Budgets') + '</h4>' + link(T('编辑', 'Edit')) + '</div><dl class="acct-kv"><dt>' + T('月度预算', 'Monthly budget') + '</dt><dd>500 credits</dd><dt>' + T('单次上限', 'Per-run limit') + '</dt><dd>' + T('100 credits · 超出时<span class="store-nw">需要网页确认</span>', '100 credits · above this, confirm on the web') + '</dd>'
-              '<dt>' + T('本月已用', 'Used this month') + '</dt><dd>' + T('320 credits（64%）· 另有 150 credits 预留中', '320 credits (64%) · 150 credits reserved') + '<div class="acct-bar"><i style="width:64%"></i></div></dd></dl>'
+              '<dt>' + T('本月已用', 'Used this month') + '</dt><dd>' + used_txt + '<div class="acct-bar' + bar_cls + '"><i style="width:' + pct + '"></i></div></dd></dl>' + note +
               '<p class="store-small">' + T('保存修改时会写明变化，例如“本月预算从 500 改为 800 credits”。', 'Saving shows what changed, for example “Monthly budget from 500 to 800 credits”.') + '</p></section>'
-              '<section><div class="acct-sec-head"><h4>' + T('调用记录', 'Call log') + '</h4>' + link(T('导出', 'Export')) + '</div>' + audit + '</section></div>')
-    main = head(T('API Key', 'API keys'), lead, actions) + budget('890', '45%') + '<div class="acct-keys"><div class="acct-keylist">' + ''.join(keyrow(k) for k in K) + '<p class="acct-keylist__foot">' + T('共 5 把 · 上限 20 把', '5 keys · limit 20') + '</p></div>' + detail + '</div>'
+              '<section><div class="acct-sec-head"><h4>' + T('调用记录', 'Call log') + '</h4>' + link(T('导出', 'Export')) + '</div>' + audit(first) + '</section></div>')
+    main_html = lambda top, ks, det: head(T('API Key', 'API keys'), lead, actions) + top + '<div class="acct-keys"><div class="acct-keylist">' + ''.join(keyrow(k) for k in ks) + '<p class="acct-keylist__foot">' + T('共 5 把 · 上限 20 把', '5 keys · limit 20') + '</p></div>' + det + '</div>'
+    main = main_html(budget('890', '45%'), K, detail())
     acct_page('account-keys', 'keys', T('API Key', 'API keys'), main)
+    # 13.2: one key over its monthly budget, and the account over its monthly total budget (key budgets may add up to more)
+    blocked = lambda why: [T('12月2日 11:20', 'Dec 2, 11:20'), mono('sage.quote'), '—', '203.0.113.24', why]
+    kb = [dict(k) for k in K]
+    kb[0].update(used='500 / 500', pct='100%', warn=T('本月预算已用完，报价已拦截', 'Monthly budget used up; quotes blocked'), wcls='is-warn')
+    note = ('<div class="store-status is-warn">' + icon('info-circle') + '<span>' + T('这把 Key 本月预算已用完（500 / 500 credits），它的报价会被拦截，其他 Key 不受影响。', 'This key has used its monthly budget (500 / 500 credits). Its quotes are blocked; other keys are not affected.') + ' ' + link(T('调整预算', 'Adjust budget')) + '</span></div>')
+    acct_page('account-keys-budget', 'keys', T('API Key', 'API keys'), main_html(budget('1,070', '54%'), kb, detail(T('500 credits（100%）', '500 credits (100%)'), '100%', ' is-warn', note, blocked(T('已拦截 · Key 预算用完', 'Blocked · key budget used up')))))
+    kt = [dict(k) for k in K]
+    for k, (u, p) in zip(kt, [('380 / 500', '76%'), ('410 / 500', '82%'), ('90 / 200', '45%'), ('0 / 300', '0%'), ('120 / 300', '40%')]):
+        k.update(used=u, pct=p)
+    acct_page('account-keys-total', 'keys', T('API Key', 'API keys'), main_html(budget('1,000', '100%', total='1,000', full=True), kt, detail(T('380 credits（76%）· 账户总预算已用完，报价已拦截', '380 credits (76%) · account total budget used up; quotes blocked'), '76%', first=blocked(T('已拦截 · 账户总预算用完', 'Blocked · total budget used up')))))
+    # Business account: its keys spend only the shared business credits, never members' seat credits (PRD 13.2, risk 24)
+    ks = [dict(k) for k in K]
+    ks[0].update(warn=T('企业共享 credits 不足，报价已拦截', 'Not enough shared credits; quotes blocked'), wcls='is-warn')
+    shared = ('<div class="store-status is-warn">' + icon('info-circle') + '<span>' + T('企业共享 credits 不足：Claude 这次报价需要 150 credits，企业共享余额 60 credits。企业账户的 Key 只扣企业共享 credits，成员的席位 credits 不给 Key 用；只买了席位、没有共享 credits 时，所有 Key 的报价都会被拦截。',
+              'Not enough shared business credits: this Claude quote needs 150 credits and the shared balance is 60. Keys on a business account spend only shared business credits, never members’ seat credits; with seats only and no shared credits, every key’s quotes are blocked.') + ' ' + link(T('去充值', 'Top up'), F('billing') + '#credits') + '</span></div>')
+    acct_page('account-keys-shared', 'keys', T('API Key', 'API keys'), main_html(budget('890', '45%')[:-len('</div>')] + shared + '</div>', ks, detail(first=blocked(T('已拦截 · 企业共享 credits 不足', 'Blocked · low shared credits')))), biz=True)
     # empty
     empty = ('<div class="acct-empty">' + icon('lock', 28) + '<h3>' + T('还没有 Key', 'No keys yet') + '</h3><p>' + T('复制一句提示词让 AI 工具自动申请，或在这里手动创建。', 'Copy the one-line prompt and let your AI tool request one, or create one here.') + '</p><div class="acct-actions">' + btn(T('复制一句提示词', 'Copy the one-line prompt'), '#', 'secondary') + btn(T('新建 Key', 'New key'), F('account-keys-new')) + '</div></div>')
     acct_page('account-keys-empty', 'keys', T('API Key', 'API keys'), head(T('API Key', 'API keys'), lead) + budget('0', '0%') + empty)
