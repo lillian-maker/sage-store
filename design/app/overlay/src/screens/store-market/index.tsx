@@ -27,7 +27,6 @@ export default function Screen({ params, query, navigate }: ScreenProps) {
         <>
           <div className="sg-store__filters">
             <TextMenu prefix="场景：" value={scene} options={SCENES.map((s) => ({ value: s, label: s }))} onChange={setScene} />
-            <TextMenu prefix="来源：" value="all" options={[{ value: 'all', label: '全部工作台' }]} onChange={() => undefined} />
             <TextMenu prefix="计价：" value="all" options={[{ value: 'all', label: '全部' }]} onChange={() => undefined} />
             <TextMenu prefix="状态：" value="all" options={[{ value: 'all', label: '全部' }]} onChange={() => undefined} />
             <span className="sg-store__filters-end">{`共 ${WORKFLOWS.length} 条 · 交付合格才扣 credits`}</span>

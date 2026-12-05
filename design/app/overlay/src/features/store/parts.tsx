@@ -21,7 +21,6 @@ export function WorkflowCard({ w, selected, onOpen }: { w: Workflow; selected: b
         <IconTile icon={w.icon} size={36} tone="neutral" shape="rounded" />
         <span className="sg-xcard__name">
           <b className="truncate">{w.name}</b>
-          <span className="truncate">{w.source}</span>
         </span>
         <span className="sg-xcard__ctrl">
           <Tag label={STATUS_LABEL[w.status]} tone={STATUS_TONE[w.status]} size={20} />
@@ -94,7 +93,7 @@ export function WorkflowDrawer({ w, onClose, navigate, primaryLabel = '免费试
           <IconTile icon={w.icon} size={36} tone="neutral" shape="rounded" />
           <div className="sg-xdrawer__title">
             <b>{w.name}</b>
-            <span>{`工作流 · ${w.source}`}</span>
+            <span>工作流</span>
           </div>
           <Tag label={STATUS_LABEL[w.status]} tone={STATUS_TONE[w.status]} size={22} />
           <IconButton icon="x" size={28} variant="ghost" label="关闭" onClick={onClose} />
@@ -147,8 +146,8 @@ export function WorkflowDrawer({ w, onClose, navigate, primaryLabel = '免费试
               <p className="sg-store__text">{w.quality}</p>
               <MutedLabel>数据与隐私</MutedLabel>
               <p className="sg-store__text">读取你本次提交的资料；按账户隔离，不进公共库，不用于训练</p>
-              <MutedLabel>所属场景与来源</MutedLabel>
-              <p className="sg-store__text">{`${w.scene} · ${w.source}`}</p>
+              <MutedLabel>所属场景</MutedLabel>
+              <p className="sg-store__text">{w.scene}</p>
               <MutedLabel>不做什么</MutedLabel>
               <p className="sg-store__text">{w.notDo}</p>
               {!preparing && (

@@ -4,18 +4,18 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.environ.get('STORE_OUT') or os.path.join(HERE, '..', 'pages')
 IMG = ['../demo/main-01.jpg','../demo/main-02.jpg','../demo/scene-03.jpg','../demo/scene-04.jpg','../demo/detail-05.jpg']
 NAMES = ['主图-01.jpg','主图-02.jpg','场景-03.jpg','场景-04.jpg','细节-05.jpg']
-PROMPT = '请阅读 https://sage.ai/install/market.md ，按里面的步骤把 Sage Store 接入你自己。'
+PROMPT = '请阅读 https://sagegogo.com/install/market.md ，按里面的步骤把 Sage Store 接入你自己。'
 
 WF = [
- dict(id='content-review', name='工业级内容审核', src='内容审核工作台', st='listed', scene='新市场进入与上架 · 商品上新',
+ dict(id='content-review', name='工业级内容审核', st='listed', scene='新市场进入与上架 · 商品上新',
       one='按设计规范和合规规则审核商品图：测安全距离，逐项判断法务合规、措辞、平台规则、设计常识是否符合', unit='每张图', price='10 credits', free='首次免费 5 张'),
- dict(id='storyboard', name='商品分镜', src='视频引擎（SV-Agent）', st='prep', scene='内容与社媒 · 社媒与广告素材',
+ dict(id='storyboard', name='商品分镜', st='prep', scene='内容与社媒 · 社媒与广告素材',
       one='只给商品资料和卖点，交付一整套商品视频素材：故事板与参考画面、产品六视图、15s 视频', unit='每套', price='300 credits', free='试用出样例'),
- dict(id='data-collect', name='外部数据采集', src='外部数据采集工作台', st='prep', scene='新品机会与老品改良 · 证据收集与监测',
+ dict(id='data-collect', name='外部数据采集', st='prep', scene='新品机会与老品改良 · 证据收集与监测',
       one='按你给的来源和条件采集电商平台与社媒的公开数据，交付结构化数据集，每条带出处', unit='每条有效记录', price='1 credit', free=''),
- dict(id='ad-diagnosis', name='广告诊断', src='AD Agent 与广告域知识库', st='prep', scene='存量增长与促销 · 广告投放监控与复盘',
+ dict(id='ad-diagnosis', name='广告诊断', st='prep', scene='存量增长与促销 · 广告投放监控与复盘',
       one='读取 Meta、TikTok 广告报表，按广告域知识库的诊断方法找出问题，给出调整建议', unit='每份报告', price='200 credits', free=''),
- dict(id='viral-remake', href='store-detail-prep.html', name='爆款复刻', src='视频引擎（SV-Agent）', st='prep', scene='内容与社媒 · 社媒与广告素材',
+ dict(id='viral-remake', href='store-detail-prep.html', name='爆款复刻', st='prep', scene='内容与社媒 · 社媒与广告素材',
       one='给一条爆款视频链接和自己的商品资料，按原视频结构复刻一条自己商品的投放视频', unit='每条视频', price='300 credits', free=''),
 ]
 
@@ -67,7 +67,7 @@ def chip_status(st):
 
 def card(w):
     free = ('<span class="store-chip is-free">' + w['free'] + '</span>') if w['st'] == 'listed' else '<span class="store-chip">可登记需求</span>'
-    return ('<a class="store-card" href="' + w.get('href', 'store-detail.html') + '"><div class="store-card__top"><div><h2>' + w['name'] + '</h2><div class="store-card__src">' + w['src'] + '</div></div>' + chip_status(w['st']) + '</div>'
+    return ('<a class="store-card" href="' + w.get('href', 'store-detail.html') + '"><div class="store-card__top"><div><h2>' + w['name'] + '</h2></div>' + chip_status(w['st']) + '</div>'
             '<p>' + w['one'] + '</p><div class="store-card__price"><b>' + per_unit(w) + '</b><small>占位价</small></div>'
             '<div class="store-card__meta">' + free + '<span class="store-chip">' + w['scene'] + '</span></div></a>')
 
@@ -80,7 +80,7 @@ def home(fn, open_menu=False):
             '<div class="store-head__actions"><a class="button secondary" href="#"><img class="ui-icon" src="icons/copy.svg" alt="" width="16">复制一句提示词</a></div></div>'
             '<div class="store-tabs"><a href="store.html" aria-current="page">全部工作流</a><a href="#">按场景</a><a href="store-developers.html">开发者接入</a></div>'
             '<div class="store-filters"><span class="store-search"><img src="icons/search.svg" alt="">搜索工作流，例如“主图审核”</span>'
-            + sel('场景：', '全部场景') + sel('来源：', '全部工作台') + sel('计价：', '全部') + sel('状态：', '全部') +
+            + sel('场景：', '全部场景') + sel('计价：', '全部') + sel('状态：', '全部') +
             '<span class="store-filters__end">共 5 条 · 1 条已上架</span></div>'
             '<div class="store-grid">' + ''.join(card(w) for w in WF) + '</div>'
             '<div class="credits-entry"><div><img class="ui-icon" src="icons/wallet2.svg" alt="" width="28"><div><h2>Sage Store 与 Sage 共用 credits</h2><p>1 credit = 0.1 元。订阅和 credits 包都在 Sage 价格页购买。</p></div></div><a class="button secondary" href="pricing.html">查看价格</a></div>'
@@ -107,8 +107,7 @@ detail = ('<main id="main" class="page"><div class="store-crumb"><a href="store.
  '<section class="store-sec"><h2>依据的知识</h2><div class="store-two"><div><span>平台场景知识</span><p>内容审核规则库 v0.3：法务合规、措辞、平台规则、设计常识</p><small>北美文化规则建设中 · 本期不识别材质</small></div><div><span>支持的企业知识</span><p>可选：品牌视觉规范、产品线设计红线、渠道补充质检项</p><small>本期随单上传；未提供时按平台通用规范审核</small></div></div></section>'
  '<section class="store-sec"><h2>预计耗时与质量</h2><dl class="store-kv"><div><dt>预计耗时</dt><dd>单张约 1 分钟</dd></div><div><dt>评测结果</dt><dd>XX%（占位）</dd></div><div><dt>近 30 天运行</dt><dd>XX 次（占位）</dd></div></dl></section>'
  '<section class="store-sec"><h2>数据与隐私</h2><p>只读取你本次提交的图片和规范；按账户隔离，不进公共库，不用于训练。默认保存 30 天，到期自动清理。</p></section>'
- '<section class="store-sec"><h2>不做什么</h2><p>不修改图片；本期不识别材质；合规结论只依据平台规则库，不构成法律意见。</p></section>'
- '<section class="store-sec" style="border:0"><h2>来源</h2><p>内容审核工作台，对应 Sage 的“宣称与内容审核预检”</p></section>'
+ '<section class="store-sec" style="border:0"><h2>不做什么</h2><p>不修改图片；本期不识别材质；合规结论只依据平台规则库，不构成法律意见。</p></section>'
  '</div><aside class="store-aside"><div class="store-buy"><div class="store-buy__price"><b>10 credits</b><span>/ 图 · 占位价</span></div>'
  '<p class="store-buy__note">运行前先报价；交付合格才扣 credits，<br>交付后 3 天内可申诉。</p>'
  '<div class="store-buy__trial"><span>首次免费试用</span><b>5 张图</b></div>'
@@ -144,8 +143,7 @@ prep = ('<main id="main" class="page"><div class="store-crumb"><a href="store.ht
  '<section class="store-sec"><h2>交付物</h2><p>一条按参考视频结构、画面全部重做的视频（MP4，默认 9:16），附故事板与结构说明。样例在<span class="store-nw">开放试用时提供。</span></p></section>'
  '<section class="store-sec"><h2>结果定义</h2><div class="store-four"><div><span>算一次</span><p>一条复刻好的视频</p></div><div><span>不收费</span><p>参考链接打不开或时长超出范围被退回；<span class="store-nw">视频无法播放或时长不符</span></p></div><div><span>使用权</span><p>你确认对参考视频有使用权，或只借鉴结构；画面全部重做</p></div><div><span>怎么申诉</span><p>交付后 3 天内在结果页申诉，2 个工作日内答复</p></div></div></section>'
  '<section class="store-sec"><h2>相关工作流</h2><div class="store-two"><div><span>商品分镜 · 筹备中</span><p>只给商品资料和卖点，交付一整套商品视频素材：故事板与参考画面、产品六视图、15s 视频</p><small>与爆款复刻共用一个视频引擎</small></div></div></section>'
- '<section class="store-sec"><h2>不做什么</h2><p>不搬运、不剪辑原视频素材。</p></section>'
- '<section class="store-sec" style="border:0"><h2>来源</h2><p>视频引擎（SV-Agent），与商品分镜共用</p></section>'
+ '<section class="store-sec" style="border:0"><h2>不做什么</h2><p>不搬运、不剪辑原视频素材。</p></section>'
  '</div><aside class="store-aside"><div class="store-buy"><div class="store-buy__price"><b>300 credits</b><span>/ 条视频 · 占位价</span></div>'
  '<p class="store-buy__note">筹备中，暂不能试用、报价或接入 AI 工具。<br>登记需求后，上架时通知你。</p>PREP_BTN</div></aside></div></main>')
 PREP_STATUS = '<div class="store-status"><img src="icons/info-circle.svg" alt=""><span><b style="color:#202b38;font-weight:500">筹备中：</b>暂不能试用或报价。可以先登记需求，上架时通知你。</span></div>'
@@ -153,7 +151,7 @@ PREP_DONE = '<div class="store-status"><img src="icons/check2.svg" alt=""><span>
 page('store-detail-prep.html', '爆款复刻', prep.replace('PREP_STATUS', PREP_STATUS).replace('PREP_BTN', '<label class="store-notify"><input type="checkbox" checked><span>上架时通知我<small>发短信到你绑定的手机号；<span class="store-nw">没绑的发到注册邮箱。</span></small></span></label><a class="button primary" href="store-detail-prep-done.html">登记需求</a><p class="store-buy__hint">未登录时先登录，登录后回到这一页完成登记。</p>'))
 page('store-detail-prep-done.html', '爆款复刻', prep.replace('PREP_STATUS', PREP_DONE).replace('PREP_BTN', '<span class="button secondary is-done" aria-disabled="true"><img src="icons/check2.svg" alt="">已登记需求</span><p class="store-buy__hint">上架时通知你。</p>'), user=True)
 PREP_DONE_QUIET = '<div class="store-status"><img src="icons/check2.svg" alt=""><span><b style="color:#202b38;font-weight:500">已记录你的需求。</b>这个工作流正在准备。</span></div>'
-page('store-detail-prep-updates-off.html', '爆款复刻', prep.replace('PREP_STATUS', PREP_STATUS).replace('PREP_BTN', '<label class="store-notify"><input type="checkbox" checked><span>上架时通知我<small>发短信到你绑定的手机号；<span class="store-nw">没绑的发到注册邮箱。</span></small></span></label><p class="store-buy__hint">你已关闭“产品动态”，上架时不会通知你。<a href="#">去个人设置打开</a></p><a class="button primary" href="store-detail-prep-done.html">登记需求</a><p class="store-buy__hint">未登录时先登录，登录后回到这一页完成登记。</p>'), user=True)
+page('store-detail-prep-updates-off.html', '爆款复刻', prep.replace('PREP_STATUS', PREP_STATUS).replace('PREP_BTN', '<label class="store-notify"><input type="checkbox" checked><span>上架时通知我<small>发短信到你绑定的手机号；<span class="store-nw">没绑的发到注册邮箱。</span></small></span></label><p class="store-buy__hint">你已关闭“产品动态”，上架时不会通知你。<a class="store-nw" href="#">去个人设置打开</a></p><a class="button primary" href="store-detail-prep-done.html">登记需求</a><p class="store-buy__hint">未登录时先登录，登录后回到这一页完成登记。</p>'), user=True)
 page('store-detail-prep-done-quiet.html', '爆款复刻', prep.replace('PREP_STATUS', PREP_DONE_QUIET).replace('PREP_BTN', '<span class="button secondary is-done" aria-disabled="true"><img src="icons/check2.svg" alt="">已登记需求</span>'), user=True)
 
 # ---------- MP03 运行 + MP08 结果 ----------

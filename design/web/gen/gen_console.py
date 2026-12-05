@@ -83,14 +83,14 @@ def developers():
     you, agent = T('你', 'You'), T('智能体', 'Agent')
     chat = [
         (you, T('帮我审核这 15 张主图，品类是吸奶器。', 'Review these 15 product images. The category is breast pumps.')),
-        (agent, T('我会用 Sage Store 的“工业级内容审核”。预计消耗 150 credits，最多 150 credits（10 credits / 图 × 15 张）。按平台通用规范审核，没有挂载企业知识。这次超出了单次上限 100 credits，请在网页确认：sage.ai/confirm/Q8K2M4', 'I will use “Industrial-grade content review” from Sage Store. Estimated 150 credits, at most 150 credits (10 credits / image × 15). It follows the platform default rules; no company knowledge is attached. This is over the per-run limit of 100 credits, so please confirm it on the web: sage.ai/confirm/Q8K2M4')),
+        (agent, T('我会用 Sage Store 的“工业级内容审核”。预计消耗 150 credits，最多 150 credits（10 credits / 图 × 15 张）。按平台通用规范审核，没有挂载企业知识。这次超出了单次上限 100 credits，请在网页确认：sagegogo.com/confirm/Q8K2M4', 'I will use “Industrial-grade content review” from Sage Store. Estimated 150 credits, at most 150 credits (10 credits / image × 15). It follows the platform default rules; no company knowledge is attached. This is over the per-run limit of 100 credits, so please confirm it on the web: sagegogo.com/confirm/Q8K2M4')),
         (you, T('已确认。', 'Confirmed.')),
         (agent, T('已交付 15 份审核报告，实际扣 150 credits。12 月 5 日 11:05 前可以申诉。', '15 review reports delivered. 150 credits charged. You can appeal until Dec 5, 11:05.')),
     ]
     body = ('<main id="main" class="page">' + store_head() + tabs('store-developers') + '<div class="store-doc">' + nav + '<article>'
         '<section class="store-sec" id="start" style="padding-top:0"><h2>' + T('快速开始', 'Quick start') + '</h2><p>' + T('把下面这句话粘贴到 ChatGPT、Claude、扣子等 AI 工具里，它会读取安装说明并完成接入。提示词里没有 Key，不用先登录。', 'Paste this sentence into ChatGPT, Claude, Coze or another AI tool. It reads the install guide and connects itself. The prompt contains no key, and you do not need to sign in first.') + '</p>'
         + '<div class="store-mt">' + copybox(T('一句提示词', 'One-line prompt'), PROMPT(), T('复制', 'Copy')) + '</div>'
-        + '<div class="store-mt">' + copybox(T('MCP 地址（需要 Key）', 'MCP address (key required)'), mono('https://mcp.sage.ai/v1'), T('复制', 'Copy')) + '</div>'
+        + '<div class="store-mt">' + copybox(T('MCP 地址（需要 Key）', 'MCP address (key required)'), mono('https://mcp.sagegogo.com/v1'), T('复制', 'Copy')) + '</div>'
         + '<p class="store-small store-mt">' + T('MCP 地址对外开放后可用，当前为内部测试。', 'The MCP address becomes usable when it opens to the public; it is in internal testing now.') + '</p></section>'
         '<section class="store-sec" id="auth"><h2>' + T('授权方式', 'Authorization') + '</h2><div class="store-two">'
         '<div><span>' + T('设备码（推荐）', 'Device code (recommended)') + '</span><p>' + T('AI 工具第一次调用时会给出一个 8 位码和链接。在浏览器登录 Sage，核对码、选账户，再给这把 Key 起名、选可用工作流、设预算。码 15 分钟内有效；只有账户所有者能确认。', 'On its first call the AI tool shows an 8-character code and a link. Sign in to Sage in your browser, check the code, choose an account, then name the key, choose its workflows and set budgets. The code is valid for 15 minutes; only the account owner can confirm.') + '</p></div>'

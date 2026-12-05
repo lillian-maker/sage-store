@@ -5,19 +5,19 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.environ.get('STORE_OUT') or os.path.join(HERE, '..', 'pages')
 IMG = ['../demo/main-01.jpg','../demo/main-02.jpg','../demo/scene-03.jpg','../demo/scene-04.jpg','../demo/detail-05.jpg']
 NAMES = ['main-01.jpg','main-02.jpg','scene-03.jpg','scene-04.jpg','detail-05.jpg']
-PROMPT = 'Read https://sage.ai/install/market.md and follow its steps to connect Sage Store to yourself.'
+PROMPT = 'Read https://sagegogo.com/install/market.md and follow its steps to connect Sage Store to yourself.'
 WF_NAME = 'Industrial-grade content review'
 
 WF = [
- dict(name=WF_NAME, src='Content review workbench', st='listed', scene='Market entry & listing · New launches',
+ dict(name=WF_NAME, st='listed', scene='Market entry & listing · New launches',
       one='Review product images against design specs and compliance rules: measure safety distances and check legal, wording, platform and design rules item by item', unit='image', price='10 credits', free='First 5 images free'),
- dict(name='Product storyboard', src='Video engine (SV-Agent)', st='prep', scene='Content & social · Social and ad creatives',
+ dict(name='Product storyboard', st='prep', scene='Content & social · Social and ad creatives',
       one='From product details and selling points only, deliver a full video kit: storyboard with reference frames, six product views and a 15s video', unit='set', price='300 credits', free=''),
- dict(name='External data collection', src='External data collection workbench', st='prep', scene='Product opportunities · Evidence and monitoring',
+ dict(name='External data collection', st='prep', scene='Product opportunities · Evidence and monitoring',
       one='Collect public e-commerce and social data from the sources and filters you set, delivered as a structured dataset with a source for every row', unit='valid record', price='1 credit', free=''),
- dict(name='Ad diagnosis', src='AD Agent and ad knowledge base', st='prep', scene='Growth & promotions · Ad monitoring and review',
+ dict(name='Ad diagnosis', st='prep', scene='Growth & promotions · Ad monitoring and review',
       one='Read Meta and TikTok ad reports, find issues with the diagnosis methods in the ad knowledge base and suggest adjustments', unit='report', price='200 credits', free=''),
- dict(name='Viral video remake', href='store-detail-prep-en.html', src='Video engine (SV-Agent)', st='prep', scene='Content & social · Social and ad creatives',
+ dict(name='Viral video remake', href='store-detail-prep-en.html', st='prep', scene='Content & social · Social and ad creatives',
       one='Give a viral video link and your product details; get an ad video for your product that follows the original structure', unit='video', price='300 credits', free=''),
 ]
 
@@ -65,7 +65,7 @@ def chip_status(st):
 
 def card(w):
     free = ('<span class="store-chip is-free">' + w['free'] + '</span>') if w['st'] == 'listed' else '<span class="store-chip">Register interest</span>'
-    return ('<a class="store-card" href="' + w.get('href', 'store-detail-en.html') + '"><div class="store-card__top"><div><h2>' + w['name'] + '</h2><div class="store-card__src">' + w['src'] + '</div></div>' + chip_status(w['st']) + '</div>'
+    return ('<a class="store-card" href="' + w.get('href', 'store-detail-en.html') + '"><div class="store-card__top"><div><h2>' + w['name'] + '</h2></div>' + chip_status(w['st']) + '</div>'
             '<p>' + w['one'] + '</p><div class="store-card__price"><b>' + per_unit(w) + '</b><small>Placeholder price</small></div>'
             '<div class="store-card__meta">' + free + '<span class="store-chip">' + w['scene'] + '</span></div></a>')
 
@@ -78,7 +78,7 @@ def home(fn, open_menu=False):
             '<div class="store-head__actions"><a class="button secondary" href="#"><img class="ui-icon" src="icons/copy.svg" alt="" width="16">Copy a one-line prompt</a></div></div>'
             '<div class="store-tabs"><a href="store-en.html" aria-current="page">All workflows</a><a href="#">By scenario</a><a href="store-developers-en.html">For developers</a></div>'
             '<div class="store-filters"><span class="store-search"><img src="icons/search.svg" alt="">Search workflows, e.g. “main image review”</span>'
-            + sel('Scenario: ', 'All') + sel('Source: ', 'All workbenches') + sel('Pricing: ', 'All') + sel('Status: ', 'All') +
+            + sel('Scenario: ', 'All') + sel('Pricing: ', 'All') + sel('Status: ', 'All') +
             '<span class="store-filters__end">5 workflows · 1 listed</span></div>'
             '<div class="store-grid">' + ''.join(card(w) for w in WF) + '</div>'
             '<div class="credits-entry"><div><img class="ui-icon" src="icons/wallet2.svg" alt="" width="28"><div><h2>Sage Store and Sage share credits</h2><p>1 credit = CNY 0.1. Subscriptions and credit packs are sold on the Sage pricing page.</p></div></div><a class="button secondary" href="pricing-en.html">View pricing</a></div>'
@@ -105,8 +105,7 @@ detail = ('<main id="main" class="page"><div class="store-crumb"><a href="store-
  '<section class="store-sec"><h2>Knowledge it uses</h2><div class="store-two"><div><span>Platform scenario knowledge</span><p>Content review rule base v0.3: legal, wording, platform rules, design basics</p><small>North American cultural rules in progress · not yet applied in reviews</small></div><div><span>Your company knowledge</span><p>Optional: brand visual guidelines, product-line design red lines, channel QC items</p><small>Upload with the order for now; without it, the platform’s general standard is used</small></div></div></section>'
  '<section class="store-sec"><h2>Time and quality</h2><dl class="store-kv"><div><dt>Estimated time</dt><dd>About 1 minute per image</dd></div><div><dt>Evaluation results</dt><dd>XX% (placeholder)</dd></div><div><dt>Runs in the last 30 days</dt><dd>XX runs (placeholder)</dd></div></dl></section>'
  '<section class="store-sec"><h2>Data and privacy</h2><p>Only the images and standard you submit for this run are read. Data is isolated by account, never added to a public library and never used for training. It is kept for 30 days by default, then deleted automatically.</p></section>'
- '<section class="store-sec"><h2>What it doesn’t do</h2><p>It doesn’t edit images and doesn’t recognize materials yet. Compliance results rely only on the platform rule base and are not legal advice.</p></section>'
- '<section class="store-sec" style="border:0"><h2>Source</h2><p>Content review workbench, Sage’s “claims and content pre-check”</p></section>'
+ '<section class="store-sec" style="border:0"><h2>What it doesn’t do</h2><p>It doesn’t edit images and doesn’t recognize materials yet. Compliance results rely only on the platform rule base and are not legal advice.</p></section>'
  '</div><aside class="store-aside"><div class="store-buy"><div class="store-buy__price"><b>10 credits</b><span>/ image · placeholder price</span></div>'
  '<p class="store-buy__note">You get a quote before each run. Credits are charged only for accepted deliverables;<br>you can appeal within 3 days of delivery.</p>'
  '<div class="store-buy__trial"><span>First free trial</span><b>5 images</b></div>'
@@ -141,8 +140,7 @@ prep = ('<main id="main" class="page"><div class="store-crumb"><a href="store-en
  '<section class="store-sec"><h2>Deliverable</h2><p>One video that follows the reference video’s structure with every frame remade (MP4, 9:16 by default), plus a storyboard and structure notes. A sample comes with the trial.</p></section>'
  '<section class="store-sec"><h2>Outcome definition</h2><div class="store-four"><div><span>One run</span><p>One remade video</p></div><div><span>Not charged</span><p>The reference link won’t open or its length is out of range, so it’s returned; or the video won’t play or its length is wrong</p></div><div><span>Usage rights</span><p>You confirm you may use the reference video, or you only borrow its structure; every frame is remade</p></div><div><span>How to appeal</span><p>Appeal on the result page within 3 days of delivery; we reply within 2 business days</p></div></div></section>'
  '<section class="store-sec"><h2>Related workflow</h2><div class="store-two"><div><span>Product storyboard · In preparation</span><p>From product details and selling points only, deliver a full video kit: storyboard with reference frames, six product views and a 15s video</p><small>Shares one video engine with Viral video remake</small></div></div></section>'
- '<section class="store-sec"><h2>What it doesn’t do</h2><p>It doesn’t copy or cut footage from the original video.</p></section>'
- '<section class="store-sec" style="border:0"><h2>Source</h2><p>Video engine (SV-Agent), shared with Product storyboard</p></section>'
+ '<section class="store-sec" style="border:0"><h2>What it doesn’t do</h2><p>It doesn’t copy or cut footage from the original video.</p></section>'
  '</div><aside class="store-aside"><div class="store-buy"><div class="store-buy__price"><b>300 credits</b><span>/ video · placeholder price</span></div>'
  '<p class="store-buy__note">In preparation: no trial, quotes or AI tool connection yet.<br>Register interest and we’ll let you know when it’s listed.</p>PREP_BTN</div></aside></div></main>')
 PREP_STATUS = '<div class="store-status"><img src="icons/info-circle.svg" alt=""><span><b style="color:#202b38;font-weight:500">In preparation: </b>you can’t try it or get a quote yet. Register interest and we’ll let you know when it’s listed.</span></div>'
