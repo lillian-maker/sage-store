@@ -82,7 +82,7 @@ def home(fn, open_menu=False):
             '<div class="store-filters"><span class="store-search"><img src="icons/search.svg" alt="">搜索工作流，例如“主图审核”</span>'
             + sel('场景：', '全部场景') + sel('来源：', '全部工作台') + sel('计价：', '全部') + sel('状态：', '全部') +
             '<span class="store-filters__end">共 5 条 · 1 条已上架</span></div>'
-            '<div class="store-grid">' + ''.join(card(w) for w in WF) + '<a class="store-card store-card--ask" href="#"><h2>没有找到需要的工作流？</h2><p>告诉我们你想交付什么结果，上架后通知你。</p><span class="button secondary">登记需求</span></a></div>'
+            '<div class="store-grid">' + ''.join(card(w) for w in WF) + '</div>'
             '<div class="credits-entry"><div><img class="ui-icon" src="icons/wallet2.svg" alt="" width="28"><div><h2>Sage Store 与 Sage 共用 credits</h2><p>1 credit = 0.1 元。订阅和 credits 包都在 Sage 价格页购买。</p></div></div><a class="button secondary" href="pricing.html">查看价格</a></div>'
             '<p class="notice"><img class="ui-icon" src="icons/info-circle.svg" alt="">页面价格为占位价，内部测试完成后、对外开放前定正式价格。筹备中的工作流只展示，可以登记需求。</p></main>')
     page(fn, '市场首页', body, open_menu=open_menu)
@@ -152,6 +152,9 @@ PREP_STATUS = '<div class="store-status"><img src="icons/info-circle.svg" alt=""
 PREP_DONE = '<div class="store-status"><img src="icons/check2.svg" alt=""><span><b style="color:#202b38;font-weight:500">已记录你的需求。</b>这个工作流正在准备，上架时会发短信到你绑定的手机号，没绑手机号的发到注册邮箱。</span></div>'
 page('store-detail-prep.html', '爆款复刻', prep.replace('PREP_STATUS', PREP_STATUS).replace('PREP_BTN', '<label class="store-notify"><input type="checkbox" checked><span>上架时通知我<small>发短信到你绑定的手机号；<span class="store-nw">没绑的发到注册邮箱。</span></small></span></label><a class="button primary" href="store-detail-prep-done.html">登记需求</a><p class="store-buy__hint">未登录时先登录，登录后回到这一页完成登记。</p>'))
 page('store-detail-prep-done.html', '爆款复刻', prep.replace('PREP_STATUS', PREP_DONE).replace('PREP_BTN', '<span class="button secondary is-done" aria-disabled="true"><img src="icons/check2.svg" alt="">已登记需求</span><p class="store-buy__hint">上架时通知你。</p>'), user=True)
+PREP_DONE_QUIET = '<div class="store-status"><img src="icons/check2.svg" alt=""><span><b style="color:#202b38;font-weight:500">已记录你的需求。</b>这个工作流正在准备。</span></div>'
+page('store-detail-prep-updates-off.html', '爆款复刻', prep.replace('PREP_STATUS', PREP_STATUS).replace('PREP_BTN', '<label class="store-notify"><input type="checkbox" checked><span>上架时通知我<small>发短信到你绑定的手机号；<span class="store-nw">没绑的发到注册邮箱。</span></small></span></label><p class="store-buy__hint">你已关闭“产品动态”，上架时不会通知你。<a href="#">去个人设置打开</a></p><a class="button primary" href="store-detail-prep-done.html">登记需求</a><p class="store-buy__hint">未登录时先登录，登录后回到这一页完成登记。</p>'), user=True)
+page('store-detail-prep-done-quiet.html', '爆款复刻', prep.replace('PREP_STATUS', PREP_DONE_QUIET).replace('PREP_BTN', '<span class="button secondary is-done" aria-disabled="true"><img src="icons/check2.svg" alt="">已登记需求</span>'), user=True)
 
 # ---------- MP03 运行 + MP08 结果 ----------
 STEPS = ['上传资料', '确认报价', '逐张审核', '交付与验收']
