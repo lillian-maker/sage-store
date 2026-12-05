@@ -60,9 +60,9 @@ export function QuoteCard({ s, onUse, tipOpen }: { s: S; onUse: () => void; tipO
       <p className="sg-approval__title">用工作流「工业级内容审核」审核这 5 张图</p>
       <dl className="sg-approval__grid">
         <div><dt>交付物</dt><dd>每张图一份审核报告，另附汇总表</dd></div>
-        <div><dt>本次依据</dt><dd>内容审核规则库 v0.3（场景知识为 AI 整理，尚未完成人工定稿）· 未挂载企业知识，按平台通用规范审核</dd></div>
+        <div><dt>本次依据</dt><dd>内容审核规则库 v0.3 · 未挂载企业知识，按平台通用规范审核</dd></div>
         <div><dt>预计消耗</dt><dd>首次免费试用 5 张：本次 0 credit（原价 10 credits / 图，共 50 credits · 占位价）</dd></div>
-        <div><dt className="sg-storecard__dt">credits<NoteTip label="计费说明" note="交付合格才扣 credits，交付后 3 天内可申诉" open={tipOpen} /></dt><dd>与 Sage 同一个 credits 钱包 · 余额 4,200 credits</dd></div>
+        <div><dt className="sg-storecard__dt">credits<NoteTip label="计费说明" note="交付合格才扣 credits，交付后 3 天内可申诉" open={tipOpen} /></dt><dd>余额 4,200 credits</dd></div>
         <div><dt>报价有效</dt><dd>30 分钟</dd></div>
       </dl>
       {!decided && (

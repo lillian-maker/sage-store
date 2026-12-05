@@ -129,7 +129,7 @@ export function V016Extensions({ selected, bell = true, kind = 'workflow', navig
               name={w.name}
               tag={{ text: STATUS_LABEL[w.status], tone: STATUS_TONE[w.status] }}
               desc={w.card}
-              action={w.status === 'preparing' ? { label: '登记需求' } : { label: '使用', onClick: () => go(USE_TO) }}
+              action={w.status === 'preparing' ? { label: '登记需求' } : { label: '免费试用', onClick: () => go(USE_TO) }}
               selected={selected === w.id}
               onDetail={() => go(`/v016/extensions/${w.id}`)}
             />

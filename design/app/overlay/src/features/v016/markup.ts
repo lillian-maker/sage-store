@@ -116,7 +116,6 @@ export const VENDOR_WORKFLOWS: VendorWorkflow[] = [
 ];
 
 const STATUS_BADGE: Record<Workflow['status'], { text: string; kind: string }> = {
-  trial: { text: '可试用', kind: 'tier' },
   listed: { text: '已上架', kind: 'trust' },
   preparing: { text: '筹备中', kind: 'origin' },
 };
@@ -124,7 +123,7 @@ const STATUS_BADGE: Record<Workflow['status'], { text: string; kind: string }> =
 export function officialCard(w: Workflow, selected: boolean): string {
   const st = STATUS_BADGE[w.status];
   const meta = `${perUnit(w)}${w.trial && w.trial !== '—' ? ` · ${w.trial}` : ''}`;
-  const second = w.status === 'preparing' ? '登记需求' : '使用工作流';
+  const second = w.status === 'preparing' ? '登记需求' : '免费试用';
   return (
     `<article class="market-snapshot-card extension-card${selected ? ' v016-selected' : ''}" data-extension-id="${w.id}">` +
     `<header class="market-card-head"><strong title="${esc(w.name)}">${esc(w.name)}</strong><span class="market-card-badges"><span class="market-badge" data-badge="${st.kind}">${st.text}</span><span class="market-badge" data-badge="origin">官方</span></span></header>` +
@@ -141,7 +140,7 @@ export function vendorCard(v: VendorWorkflow): string {
     `<header class="market-card-head"><strong title="${esc(v.name)}">${esc(v.name)}</strong><span class="market-card-badges"><span class="market-badge" data-badge="origin">服务商</span></span></header>` +
     `<p class="extension-card-desc" title="${esc(v.oneLiner)}">${tail(v.card)}</p>` +
     `<span class="page-note extension-card-meta">${esc(v.vendor)} · ${esc(v.price)}</span>` +
-    `<div class="market-card-actions"><button type="button" class="text-button" aria-label="查看 ${esc(v.name)} 详情">查看详情</button><button type="button" class="text-button" aria-label="使用工作流 ${esc(v.name)}">使用工作流</button></div>` +
+    `<div class="market-card-actions"><button type="button" class="text-button" aria-label="查看 ${esc(v.name)} 详情">查看详情</button><button type="button" class="text-button" aria-label="使用 ${esc(v.name)}">使用</button></div>` +
     '</article>'
   );
 }

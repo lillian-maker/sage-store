@@ -7,7 +7,7 @@ NAMES = ['主图-01.jpg','主图-02.jpg','场景-03.jpg','场景-04.jpg','细节
 PROMPT = '请阅读 https://sage.ai/install/market.md ，按里面的步骤把 Sage Store 接入你自己。'
 
 WF = [
- dict(id='content-review', name='工业级内容审核', src='内容审核工作台', st='trial', scene='新市场进入与上架 · 商品上新',
+ dict(id='content-review', name='工业级内容审核', src='内容审核工作台', st='listed', scene='新市场进入与上架 · 商品上新',
       one='按设计规范和合规规则审核商品图：测安全距离，逐项判断法务合规、措辞、平台规则、设计常识是否符合', unit='每张图', price='10 credits', free='首次免费 5 张'),
  dict(id='storyboard', name='商品分镜', src='视频引擎（SV-Agent）', st='prep', scene='内容与社媒 · 社媒与广告素材',
       one='只给商品资料和卖点，交付一整套商品视频素材：故事板与参考画面、产品六视图、15s 视频', unit='每套', price='300 credits', free='试用出样例'),
@@ -63,10 +63,10 @@ def per_unit(w):
     return w['price'] + ' / ' + u
 
 def chip_status(st):
-    return '<span class="store-chip is-trial">可试用</span>' if st == 'trial' else '<span class="store-chip is-prep">筹备中</span>'
+    return '<span class="store-chip is-ok">已上架</span>' if st == 'listed' else '<span class="store-chip is-prep">筹备中</span>'
 
 def card(w):
-    free = ('<span class="store-chip is-free">' + w['free'] + '</span>') if w['st'] == 'trial' else '<span class="store-chip">可登记需求</span>'
+    free = ('<span class="store-chip is-free">' + w['free'] + '</span>') if w['st'] == 'listed' else '<span class="store-chip">可登记需求</span>'
     return ('<a class="store-card" href="' + w.get('href', 'store-detail.html') + '"><div class="store-card__top"><div><h2>' + w['name'] + '</h2><div class="store-card__src">' + w['src'] + '</div></div>' + chip_status(w['st']) + '</div>'
             '<p>' + w['one'] + '</p><div class="store-card__price"><b>' + per_unit(w) + '</b><small>占位价</small></div>'
             '<div class="store-card__meta">' + free + '<span class="store-chip">' + w['scene'] + '</span></div></a>')
@@ -81,7 +81,7 @@ def home(fn, open_menu=False):
             '<div class="store-tabs"><a href="store.html" aria-current="page">全部工作流</a><a href="#">按场景</a><a href="store-developers.html">开发者接入</a></div>'
             '<div class="store-filters"><span class="store-search"><img src="icons/search.svg" alt="">搜索工作流，例如“主图审核”</span>'
             + sel('场景：', '全部场景') + sel('来源：', '全部工作台') + sel('计价：', '全部') + sel('状态：', '全部') +
-            '<span class="store-filters__end">共 5 条 · 1 条可试用</span></div>'
+            '<span class="store-filters__end">共 5 条 · 1 条已上架</span></div>'
             '<div class="store-grid">' + ''.join(card(w) for w in WF) + '<a class="store-card store-card--ask" href="#"><h2>没有找到需要的工作流？</h2><p>告诉我们你想交付什么结果，上架后通知你。</p><span class="button secondary">登记需求</span></a></div>'
             '<div class="credits-entry"><div><img class="ui-icon" src="icons/wallet2.svg" alt="" width="28"><div><h2>Sage Store 与 Sage 共用 credits</h2><p>1 credit = 0.1 元。订阅和 credits 包都在 Sage 价格页购买。</p></div></div><a class="button secondary" href="pricing.html">查看价格</a></div>'
             '<p class="notice"><img class="ui-icon" src="icons/info-circle.svg" alt="">页面价格为占位价，内部测试完成后、对外开放前定正式价格。筹备中的工作流只展示，可以登记需求。</p></main>')
@@ -94,9 +94,9 @@ home('store-navopen.html', open_menu=True)
 pins0 = '<span class="store-box" style="left:6%;top:6%;width:44%;height:14%"></span><span class="store-pin" style="left:4%;top:3%">1</span><span class="store-box" style="right:6%;bottom:8%;width:36%;height:12%"></span><span class="store-pin" style="right:4%;bottom:4%">2</span>'
 detail = ('<main id="main" class="page"><div class="store-crumb"><a href="store.html">Sage Store</a><span aria-hidden="true">/</span><a href="#">商品上新</a><span aria-hidden="true">/</span><span>工业级内容审核</span></div>'
  '<div class="store-detail"><div>'
- '<div class="store-title"><h1>工业级内容审核</h1><span class="store-chip is-trial">可试用</span></div>'
+ '<div class="store-title"><h1>工业级内容审核</h1><span class="store-chip is-ok">已上架</span></div>'
  '<p class="store-lead">按设计规范和合规规则审核商品或场景图片：测量物体之间的安全距离，并对法务合规、措辞、平台规则、设计常识逐项给出是否符合。</p>'
- '<div class="store-status"><img src="icons/info-circle.svg" alt=""><span><b style="color:#202b38;font-weight:500">可试用：</b>只开放首次免费试用。场景知识为 AI 整理，尚未人工定稿；结论有误可在 3 天内申诉。</span></div>'
+ '<div class="store-status"><img src="icons/info-circle.svg" alt=""><span>可免费试用一次（5 张图），之后每次按报价计费；交付合格才扣 credits，结论有误<span class="store-nw">可在 3 天内申诉。</span></span></div>'
  '<section class="store-sec"><h2>结果单位与价格</h2><dl class="store-kv"><div><dt>结果单位</dt><dd>每张图一份审核报告</dd></div><div><dt>每次消耗</dt><dd>10 credits / 图（占位价）</dd></div><div><dt>计价类型</dt><dd>按交付物</dd></div></dl></section>'
  '<section class="store-sec"><h2>需要你提供</h2><ul><li>一组图片，最多 20 张；png、jpg、webp，单张小于 20 MB</li><li>品类（首批：吸奶器、婴幼儿用品）</li><li>审核规范：平台通用规范，或随单上传自己的规范</li></ul><p class="store-small" style="margin-top:8px">缺少品类时，运行前会先问你。</p></section>'
  '<section class="store-sec"><h2>交付物与样例</h2><div class="store-sample"><div class="store-pic"><img src="' + IMG[0] + '" alt="样例主图">' + pins0 + '</div>'
@@ -105,7 +105,7 @@ detail = ('<main id="main" class="page"><div class="store-crumb"><a href="store.
  '<p class="store-small" style="margin-top:10px">样例已去品牌。结论按“不符合 → 无法判断 → 符合”排序，“符合”默认折叠。</p></div></div></section>'
  '<section class="store-sec"><h2>结果定义</h2><div class="store-four"><div><span>算一次</span><p>一张图的审核报告</p></div><div><span>不收费</span><p>图片无法读取、格式不支持或超过 20 MB；这张图所有规则都“无法判断”</p></div><div><span>企业知识归责</span><p>按你提供的规范执行并标注出处；规范本身写错不退 credits</p></div><div><span>怎么申诉</span><p>交付后 3 天内在结果页申诉，2 个工作日内答复</p></div></div></section>'
  '<section class="store-sec"><h2>依据的知识</h2><div class="store-two"><div><span>平台场景知识</span><p>内容审核规则库 v0.3：法务合规、措辞、平台规则、设计常识</p><small>北美文化规则建设中 · 本期不识别材质</small></div><div><span>支持的企业知识</span><p>可选：品牌视觉规范、产品线设计红线、渠道补充质检项</p><small>本期随单上传；未提供时按平台通用规范审核</small></div></div></section>'
- '<section class="store-sec"><h2>预计耗时与质量</h2><dl class="store-kv"><div><dt>预计耗时</dt><dd>单张约 1 分钟</dd></div><div><dt>评测结果</dt><dd>正式上架时公布</dd></div><div><dt>近 30 天运行</dt><dd>试用期间不展示</dd></div></dl></section>'
+ '<section class="store-sec"><h2>预计耗时与质量</h2><dl class="store-kv"><div><dt>预计耗时</dt><dd>单张约 1 分钟</dd></div><div><dt>评测结果</dt><dd>XX%（占位）</dd></div><div><dt>近 30 天运行</dt><dd>XX 次（占位）</dd></div></dl></section>'
  '<section class="store-sec"><h2>数据与隐私</h2><p>只读取你本次提交的图片和规范；按账户隔离，不进公共库，不用于训练。默认保存 30 天，到期自动清理。</p></section>'
  '<section class="store-sec"><h2>不做什么</h2><p>不修改图片；本期不识别材质；合规结论只依据平台规则库，不构成法律意见。</p></section>'
  '<section class="store-sec" style="border:0"><h2>来源</h2><p>内容审核工作台，对应 Sage 的“宣称与内容审核预检”</p></section>'
@@ -124,15 +124,12 @@ CONNECT_PANEL = ('<div class="store-connect"><div class="store-connect__head"><b
 page('store-detail.html', '工业级内容审核', detail.replace('ASIDE_CONNECT', CONNECT_BTN).replace('ASIDE_PANEL', ''))
 page('store-detail-copied.html', '工业级内容审核', detail.replace('ASIDE_CONNECT', CONNECT_DONE).replace('ASIDE_PANEL', CONNECT_PANEL))
 
-# PRD 13.1-1 button states. Signed in with the first trial unused: "免费试用". "使用" only exists once a workflow is listed
-# and its first trial is used, so that page previews the listed state (eval numbers are placeholders).
+# PRD 13.1-1 button states on a listed workflow: signed out "登录后试用", first trial unused "免费试用", used "使用".
 HINT = '<p class="store-buy__hint">没有 Sage 账号？登录页可直接注册。</p>'
 TRIAL_BOX = '<div class="store-buy__trial"><span>首次免费试用</span><b>5 张图</b></div>'
 d_trial = detail.replace('href="store-run-upload.html">登录后试用', 'href="store-run-upload.html">免费试用').replace(HINT, '')
 page('store-detail-trial.html', '工业级内容审核', d_trial.replace('ASIDE_CONNECT', CONNECT_BTN).replace('ASIDE_PANEL', ''), user=True)
-d_used = (detail.replace('<span class="store-chip is-trial">可试用</span>', '<span class="store-chip is-ok">已上架</span>')
- .replace('可试用：</b>只开放首次免费试用。场景知识为 AI 整理，尚未人工定稿；结论有误可在 3 天内申诉。', '已上架：</b>首次免费试用已用完，之后每次按报价计费；交付合格才扣 credits，结论有误<span class="store-nw">可在 3 天内申诉。</span>')
- .replace('<dd>正式上架时公布</dd>', '<dd>XX%（上架评测后填写）</dd>').replace('<dd>试用期间不展示</dd>', '<dd>XX 次（占位）</dd>')
+d_used = (detail.replace('<span>可免费试用一次（5 张图），之后每次按报价计费', '<span>首次免费试用已用完，之后每次按报价计费')
  .replace(TRIAL_BOX, '<div class="store-buy__trial"><span>首次免费试用</span><b>已用完</b></div>')
  .replace('href="store-run-upload.html">登录后试用', 'href="store-run-upload-paid.html">使用').replace(HINT, ''))
 page('store-detail-used.html', '工业级内容审核', d_used.replace('ASIDE_CONNECT', CONNECT_BTN).replace('ASIDE_PANEL', ''), user=True)
@@ -183,7 +180,7 @@ def thumbs(caps=None, sel=-1, pins=False, count=5):
 
 def side_account(extra=''):
     return ('<aside class="store-aside"><div class="store-panel"><div class="store-panel__body"><h3 style="font-size:16px;font-weight:500;color:#202b38">余额</h3>'
-            '<div class="store-count"><b>4,200</b><span>credits</span></div><p class="store-small">与 Sage 同一个 credits 钱包</p><a class="store-balance-link" href="billing.html#credits">查看余额与充值<img src="icons/chevron-right.svg" alt=""></a>'
+            '<div class="store-count"><b>4,200</b><span>credits</span></div><a class="store-balance-link" href="billing.html#credits">查看余额与充值<img src="icons/chevron-right.svg" alt=""></a>'
             '<ul class="store-checks"><li><img src="icons/check2.svg" alt="">首次免费试用 5 张，本次可用</li><li><img src="icons/check2.svg" alt="">交付合格才扣 credits；失败不扣，中途取消只按已审完的合格张数计费</li><li><img src="icons/check2.svg" alt="">交付后 3 天内可申诉</li></ul></div></div>' + extra + '</aside>')
 
 upload = ('<main id="main" class="page">' + runhead('网页运行') + steps(0) + '<div class="store-run"><div class="store-panel"><div class="store-panel__head"><div><h2>上传要审核的图片</h2><p>最多 20 张；png、jpg、webp，单张小于 20 MB</p></div></div><div class="store-panel__body">'
@@ -195,9 +192,9 @@ page('store-run-upload.html', '上传资料', upload, user=True)
 
 quote = ('<main id="main" class="page">' + runhead('网页运行') + steps(1) + '<div class="store-run"><div class="store-panel"><div class="store-panel__head"><div><h2>确认报价</h2><p>确认后开始审核</p></div></div><div class="store-panel__body">'
  '<dl class="store-quote"><dt>交付物</dt><dd>每张图一份审核报告，另附汇总表</dd>'
- '<dt>本次依据</dt><dd>内容审核规则库 v0.3（场景知识为 AI 整理，尚未完成人工定稿）· 未挂载企业知识，按平台通用规范审核</dd>'
+ '<dt>本次依据</dt><dd>内容审核规则库 v0.3 · 未挂载企业知识，按平台通用规范审核</dd>'
  '<dt>预计消耗</dt><dd>首次免费试用 5 张：本次 0 credit（原价 10 credits / 图，共 50 credits · 占位价）</dd>'
- '<dt>credits</dt><dd>与 Sage 同一个 credits 钱包 · 余额 4,200 credits<small>交付合格才扣 credits，交付后 3 天内可申诉</small></dd>'
+ '<dt>credits</dt><dd>余额 4,200 credits<small>交付合格才扣 credits，交付后 3 天内可申诉</small></dd>'
  '<dt>报价有效</dt><dd>30 分钟</dd></dl>'
  '</div><div class="store-panel__foot"><span class="grow">失败、开始前取消或交付物为空都不扣 credits</span><a class="button secondary" href="store-run-upload.html">返回修改</a><a class="button primary" href="store-run-running.html">确认并开始审核</a></div></div>' + side_account() + '</div></main>')
 page('store-run-quote.html', '确认报价', quote, user=True)
@@ -217,14 +214,14 @@ page('store-run-cancelled.html', '已取消', cancelled, user=True)
 # 13.2 states on a paid run: the first free trial is used up, 10 credits / image (placeholder price).
 def side_paid(balance):
     return ('<aside class="store-aside"><div class="store-panel"><div class="store-panel__body"><h3 style="font-size:16px;font-weight:500;color:#202b38">余额</h3>'
-            '<div class="store-count"><b>' + balance + '</b><span>credits</span></div><p class="store-small">与 Sage 同一个 credits 钱包</p><a class="store-balance-link" href="billing.html#credits">查看余额与充值<img src="icons/chevron-right.svg" alt=""></a>'
+            '<div class="store-count"><b>' + balance + '</b><span>credits</span></div><a class="store-balance-link" href="billing.html#credits">查看余额与充值<img src="icons/chevron-right.svg" alt=""></a>'
             '<ul class="store-checks"><li><img src="icons/check2.svg" alt="">首次免费试用已用完，本次按 10 credits / 图计费（占位价）</li><li><img src="icons/check2.svg" alt="">交付合格才扣 credits；失败不扣，中途取消只按已审完的合格张数计费</li><li><img src="icons/check2.svg" alt="">交付后 3 天内可申诉</li></ul></div></div></aside>')
 
 short = ('<main id="main" class="page">' + runhead('网页运行', trial=False) + steps(1) + '<div class="store-run"><div class="store-panel"><div class="store-panel__head"><div><h2>确认报价</h2><p>余额不够这次报价，充值后才能开始审核</p></div></div><div class="store-panel__body">'
  '<dl class="store-quote"><dt>交付物</dt><dd>每张图一份审核报告，另附汇总表</dd>'
- '<dt>本次依据</dt><dd>内容审核规则库 v0.3（场景知识为 AI 整理，尚未完成人工定稿）· 未挂载企业知识，按平台通用规范审核</dd>'
+ '<dt>本次依据</dt><dd>内容审核规则库 v0.3 · 未挂载企业知识，按平台通用规范审核</dd>'
  '<dt>预计消耗</dt><dd>50 credits，最多 50 credits（10 credits / 图 × 5 张 · 占位价）</dd>'
- '<dt>credits</dt><dd>与 Sage 同一个 credits 钱包 · 余额 20 credits<small>交付合格才扣 credits，交付后 3 天内可申诉</small></dd>'
+ '<dt>credits</dt><dd>余额 20 credits<small>交付合格才扣 credits，交付后 3 天内可申诉</small></dd>'
  '<dt>报价有效</dt><dd>30 分钟</dd></dl>'
  '<div class="store-status is-warn"><img src="icons/info-circle.svg" alt=""><span><b style="font-weight:500">credits 不足，需要 50 credits，当前余额 20 credits。</b>充值后回到这一页继续，报价 30 分钟内有效。</span></div>'
  '</div><div class="store-panel__foot"><span class="grow">余额不足时不能开始审核；获取报价不扣 credits</span><a class="button secondary" href="store-run-upload.html">返回修改</a><a class="button primary" href="billing.html#credits">去充值</a></div></div>' + side_paid('20') + '</div></main>')
@@ -296,4 +293,36 @@ settle2 = ('<div class="store-panel store-settle"><div class="store-panel__body"
  '<p class="store-small" style="margin-top:10px">确认验收后申诉期提前结束</p></div></div>'
  '<div class="store-next"><a href="store-run-upload.html"><div>再审核一批<span>10 credits / 图 · 余额 4,200 credits</span></div><img src="icons/chevron-right.svg" alt=""></a></div>')
 page('store-run-cancelled-report.html', '审核结果', '<main id="main" class="page">' + runhead('结果') + steps(3) + '<div class="store-run"><div>' + report2 + '</div><aside class="store-aside">' + settle2 + '</aside></div></main>', user=True)
+
+# ---------- 13.2 企业账户 credits 不足（Teams：先扣本人席位 credits，再扣企业共享 credits；成员不能充值） ----------
+def side_biz(avail, seat, shared, admin=False, cap=None):
+    pool = ('<li><img src="icons/check2.svg" alt="">管理员给你设的企业共享上限：本周期已用 ' + cap + ' credits</li>') if cap else ''
+    act = ('<a class="store-balance-link" href="billing.html#credits">去加购<img src="icons/chevron-right.svg" alt=""></a>' if admin
+           else '<p class="store-small">充值和加购由企业管理员操作</p>')
+    return ('<aside class="store-aside"><div class="store-panel"><div class="store-panel__body"><h3 style="font-size:16px;font-weight:500;color:#202b38">本次可用 · 众妙之门 · 企业</h3>'
+            '<div class="store-count"><b>' + avail + '</b><span>credits</span></div><p class="store-small">本人席位 ' + seat + ' · 企业共享 ' + shared + '</p>' + act +
+            '<ul class="store-checks"><li><img src="icons/check2.svg" alt="">先扣本人席位 credits，用完再扣企业共享 credits</li>' + pool +
+            '<li><img src="icons/check2.svg" alt="">交付合格才扣 credits；失败不扣，中途取消只按已审完的合格张数计费</li><li><img src="icons/check2.svg" alt="">交付后 3 天内可申诉</li></ul></div></div></aside>')
+
+def biz_short(fn, role, warn, side, btn):
+    body = ('<main id="main" class="page">' + runhead('网页运行', trial=False) + steps(1) + '<div class="store-run"><div class="store-panel"><div class="store-panel__head"><div><h2>确认报价</h2><p>企业账户 credits 不够这次报价，暂时不能开始审核</p></div></div><div class="store-panel__body">'
+            '<dl class="store-quote"><dt>计费账户</dt><dd>众妙之门 · 企业 · ' + role + '</dd><dt>交付物</dt><dd>每张图一份审核报告，另附汇总表</dd>'
+            '<dt>本次依据</dt><dd>内容审核规则库 v0.3 · 未挂载企业知识，按平台通用规范审核</dd>'
+            '<dt>预计消耗</dt><dd>50 credits，最多 50 credits（10 credits / 图 × 5 张 · 占位价）</dd>'
+            '<dt>报价有效</dt><dd>30 分钟</dd></dl>'
+            '<div class="store-status is-warn" role="alert"><img src="icons/info-circle.svg" alt=""><span>' + warn + '</span></div>'
+            '</div><div class="store-panel__foot"><span class="grow">credits 不足时不能开始审核；获取报价不扣 credits</span><a class="button secondary" href="store-run-upload-paid.html">返回修改</a>' + btn + '</div></div>' + side + '</div></main>')
+    page(fn, 'credits 不足', body, user=True)
+
+DIS = '<span class="button primary is-disabled" aria-disabled="true">确认并开始审核</span>'
+biz_short('store-run-short-biz.html', '成员',
+          '<b style="font-weight:500">企业共享 credits 不足，本次需要 50 credits。</b>本人席位剩余 0 credits，企业共享剩余 30 credits。请联系企业管理员加购，加购后回到这一页继续。',
+          side_biz('30', '0', '30'), DIS)
+biz_short('store-run-short-biz-cap.html', '成员',
+          '<b style="font-weight:500">你本周期的企业共享额度已用完（500 / 500 credits）。</b>本人席位剩余 0 credits。请联系企业管理员调高你的上限。',
+          side_biz('0', '0', '6,000', cap='500 / 500'), DIS)
+biz_short('store-run-short-biz-admin.html', '管理员',
+          '<b style="font-weight:500">企业共享 credits 不足，本次需要 50 credits。</b>本人席位剩余 0 credits，企业共享剩余 30 credits。加购后回到这一页继续，报价 30 分钟内有效。',
+          side_biz('30', '0', '30', admin=True), '<a class="button primary" href="billing.html#credits">去加购</a>')
 print('done')
+

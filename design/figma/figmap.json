@@ -68,5 +68,19 @@
  "store-detail-prep-en|1440": "990:2",
  "store-detail-prep-done-en|1440": "994:2",
  "store-run-cancelled-report-en|1440": "995:2",
- "account-keys-shared-en|1440": "998:2"
+ "account-keys-shared-en|1440": "998:2",
+ "store-run-short-biz|1440": "1053:2",
+ "store-run-short-biz-cap|1440": "1055:2",
+ "store-run-short-biz-admin|1440": "1058:2",
+ "account-keys-full|1440": "1061:2",
+ "account-runs-member|1440": "1062:2",
+ "store-run-short-biz-en|1440": "1054:2",
+ "store-run-short-biz-cap-en|1440": "1057:2",
+ "store-run-short-biz-admin-en|1440": "1059:2",
+ "account-keys-full-en|1440": "1063:2",
+ "account-runs-member-en|1440": "1065:2",
+ "account-org|1440": "1108:2",
+ "account-org-cap|1440": "1109:2",
+ "account-org-en|1440": "1110:2",
+ "account-org-cap-en|1440": "1111:2"
 }

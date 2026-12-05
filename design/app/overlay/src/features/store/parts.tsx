@@ -70,7 +70,7 @@ export function NoteTip({ label, note, open: initial = false, align = 'start' }:
   );
 }
 
-export function WorkflowDrawer({ w, onClose, navigate, primaryLabel = '使用', primaryTo, detailsOpen = false, copiedOpen = false }: { w: Workflow; onClose: () => void; navigate: ScreenProps['navigate']; primaryLabel?: string; primaryTo?: string; detailsOpen?: boolean; copiedOpen?: boolean }) {
+export function WorkflowDrawer({ w, onClose, navigate, primaryLabel = '免费试用', primaryTo, detailsOpen = false, copiedOpen = false }: { w: Workflow; onClose: () => void; navigate: ScreenProps['navigate']; primaryLabel?: string; primaryTo?: string; detailsOpen?: boolean; copiedOpen?: boolean }) {
   const preparing = w.status === 'preparing';
   const [open, setOpen] = useState(detailsOpen);
   const [copied, setCopied] = useState(copiedOpen);

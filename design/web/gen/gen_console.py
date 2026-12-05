@@ -203,11 +203,13 @@ def acct_nav(fn):
             '<details class="sage-account-menu"><summary>李琳</summary><div class="sage-account-panel"><a href="' + F('profile') + '">' + T('个人设置', 'Personal settings') + '</a><button type="button">' + T('退出登录', 'Sign out') + '</button></div></details>'
             '<a class="r-button small" href="' + F('download') + '" data-app-soon>' + T('下载', 'Download') + '</a></div></header>')
 
-def aside(cur, context, biz=False):
+def aside(cur, context, biz=False, member=False):
     items = [('information', 'person', T('个人信息', 'Personal information'), F('profile')), ('usage', 'file-earmark-text', T('用量明细', 'Usage details'), F('account-usage')),
-             ('billing', 'credit-card', T('我的账单', 'My bills'), F('billing')), ('organization', 'people', T('企业管理', 'Business management'), F('profile') + '#organization'),
+             ('billing', 'credit-card', T('我的账单', 'My bills'), F('billing')), ('organization', 'people', T('企业管理', 'Business management'), F('account-org')),
              ('security', 'shield-lock', T('安全设置', 'Security'), F('profile') + '#security'), ('keys', 'lock', T('API Key', 'API keys'), F('account-keys')),
              ('runs', 'list-check', T('运行记录', 'Runs'), F('account-runs')), ('review', 'clipboard-check', T('待验收与申诉', 'Acceptance & appeals'), F('account-review'))]
+    if member:
+        items = [i for i in items if i[0] not in ('billing', 'organization', 'keys')]
     ctx = ''
     if context:
         ctx = ('<section class="account-context" aria-label="' + T('计费账户', 'Billing account') + '"><label for="acct-select">' + T('当前计费账户', 'Current billing account') + '</label><select id="acct-select"><option>' + T('李琳 · 个人', '李琳 · Personal') + '</option><option' + (' selected' if biz else '') + '>' + T('众妙之门 · 企业', '众妙之门 · Business') + '</option></select></section>')
@@ -217,7 +219,7 @@ def aside(cur, context, biz=False):
         out += '<a href="' + href + '"' + (' aria-current="page"' if key == cur else '') + '><img src="icons/' + ic + '.svg" width="20" height="20" alt=""><span>' + label + '</span>' + badge + '</a>'
     return '<aside aria-label="' + T('个人设置导航', 'Personal settings navigation') + '">' + ctx + out + '</aside>'
 
-def acct_page(name, cur, title, content, context=True, extra='', biz=False):
+def acct_page(name, cur, title, content, context=True, extra='', biz=False, member=False):
     fn = F(name)
     en = LANG == 'en'
     alt = SEN['alternates'](fn) if en else SZH['alternates'](fn, False)
@@ -226,7 +228,7 @@ def acct_page(name, cur, title, content, context=True, extra='', biz=False):
             '<link rel="stylesheet" href="redesign.css"><link rel="stylesheet" href="experience.css"><link rel="stylesheet" href="content-pages.css"><link rel="stylesheet" href="store.css"><link rel="stylesheet" href="account.css">'
             '<script src="site-shell.js" defer></script><script src="store-shell.js" defer></script></head>'
             '<body class="sage-page page-profile acct">' + acct_nav(fn) +
-            '<main id="main" class="sage-profile"><div class="sage-profile-layout">' + aside(cur, context, biz) + '<section class="sage-profile-card" aria-labelledby="profile-title">' + content + '</section></div></main>'
+            '<main id="main" class="sage-profile"><div class="sage-profile-layout">' + aside(cur, context, biz or member, member) + '<section class="sage-profile-card" aria-labelledby="profile-title">' + content + '</section></div></main>'
             + extra + SZH['LANG_FRAGMENT'].replace('${name}', name) + '</body></html>')
     open(os.path.join(OUT, fn), 'w', encoding='utf-8').write(html)
 
@@ -274,7 +276,7 @@ def keys_pages():
               '<dt>' + T('本月已用', 'Used this month') + '</dt><dd>' + used_txt + '<div class="acct-bar' + bar_cls + '"><i style="width:' + pct + '"></i></div></dd></dl>' + note +
               '<p class="store-small">' + T('保存修改时会写明变化，例如“本月预算从 500 改为 800 credits”。', 'Saving shows what changed, for example “Monthly budget from 500 to 800 credits”.') + '</p></section>'
               '<section><div class="acct-sec-head"><h4>' + T('调用记录', 'Call log') + '</h4>' + link(T('导出', 'Export')) + '</div>' + audit(first) + '</section></div>')
-    main_html = lambda top, ks, det: head(T('API Key', 'API keys'), lead, actions) + top + '<div class="acct-keys"><div class="acct-keylist">' + ''.join(keyrow(k) for k in ks) + '<p class="acct-keylist__foot">' + T('共 5 把 · 上限 20 把', '5 keys · limit 20') + '</p></div>' + det + '</div>'
+    main_html = lambda top, ks, det, acts=actions, foot=T('共 5 把 · 上限 20 把', '5 keys · limit 20'): head(T('API Key', 'API keys'), lead, acts) + top + '<div class="acct-keys"><div class="acct-keylist">' + ''.join(keyrow(k) for k in ks) + '<p class="acct-keylist__foot">' + foot + '</p></div>' + det + '</div>'
     main = main_html(budget('890', '45%'), K, detail())
     acct_page('account-keys', 'keys', T('API Key', 'API keys'), main)
     # 13.2: one key over its monthly budget, and the account over its monthly total budget (key budgets may add up to more)
@@ -293,6 +295,10 @@ def keys_pages():
     shared = ('<div class="store-status is-warn">' + icon('info-circle') + '<span>' + T('企业共享 credits 不足：Claude 这次报价需要 150 credits，企业共享余额 60 credits。企业账户的 Key 只扣企业共享 credits，成员的席位 credits 不给 Key 用；只买了席位、没有共享 credits 时，所有 Key 的报价都会被拦截。',
               'Not enough shared business credits: this Claude quote needs 150 credits and the shared balance is 60. Keys on a business account spend only shared business credits, never members’ seat credits; with seats only and no shared credits, every key’s quotes are blocked.') + ' ' + link(T('去充值', 'Top up'), F('billing') + '#credits') + '</span></div>')
     acct_page('account-keys-shared', 'keys', T('API Key', 'API keys'), main_html(budget('890', '45%')[:-len('</div>')] + shared + '</div>', ks, detail(first=blocked(T('已拦截 · 企业共享 credits 不足', 'Blocked · low shared credits')))), biz=True)
+    # 20-key limit (PRD error KEY_LIMIT_REACHED): new key disabled until one is revoked
+    acts_full = btn(T('复制一句提示词', 'Copy the one-line prompt'), '#', 'secondary') + '<span class="cp-button is-disabled" aria-disabled="true">' + T('新建 Key', 'New key') + '</span>'
+    full_note = ('<div class="store-status is-warn" role="alert">' + icon('info-circle') + '<span>' + T('这个账户已有 20 把 Key，达到上限。请先吊销不用的 Key，再新建；AI 工具发起的设备码授权也会提示先吊销。', 'This account already has 20 keys, the limit. Revoke keys you no longer use before creating a new one; device-code requests from AI tools will also ask you to revoke one first.') + '</span></div>')
+    acct_page('account-keys-full', 'keys', T('API Key', 'API keys'), main_html(budget('890', '45%')[:-len('</div>')] + full_note + '</div>', K, detail(), acts_full, T('共 20 把 · 已达上限，显示最近使用的 5 把', '20 keys · limit reached; showing the 5 used most recently') + ' ' + link(T('查看全部', 'View all'))))
     # empty
     empty = ('<div class="acct-empty">' + icon('lock', 28) + '<h3>' + T('还没有 Key', 'No keys yet') + '</h3><p>' + T('复制一句提示词让 AI 工具自动申请，或在这里手动创建。', 'Copy the one-line prompt and let your AI tool request one, or create one here.') + '</p><div class="acct-actions">' + btn(T('复制一句提示词', 'Copy the one-line prompt'), '#', 'secondary') + btn(T('新建 Key', 'New key'), F('account-keys-new')) + '</div></div>')
     acct_page('account-keys-empty', 'keys', T('API Key', 'API keys'), head(T('API Key', 'API keys'), lead) + budget('0', '0%') + empty)
@@ -341,6 +347,10 @@ def runs_pages():
     lead = T('网页、App 和 AI 工具发起的运行都在这里。点运行编号看交付物和依据的知识版本。', 'Runs started on the web, in the App and by AI tools. Open a run ID to see deliverables and knowledge versions.')
     acct_page('account-runs', 'runs', T('运行记录', 'Runs'), head(T('运行记录', 'Runs'), lead) + filters + table(cols, rows, 'acct-wide') + '<div class="profile-business-toolbar">' + btn(T('刷新', 'Refresh'), '#', 'secondary') + '<span class="store-small">' + T('共 13 条，显示最近 7 条', '13 runs; showing the latest 7') + '</span></div>')
     empty = ('<div class="acct-empty">' + icon('list-check', 28) + '<h3>' + T('还没有运行记录', 'No runs yet') + '</h3><p>' + T('去 Sage Store 试一单，或在 AI 工具里调用。', 'Try a run in Sage Store, or call it from your AI tool.') + '</p><div class="acct-actions">' + btn(T('复制一句提示词', 'Copy the one-line prompt'), '#', 'secondary') + btn(T('去 Sage Store', 'Go to Sage Store'), F('store')) + '</div></div>')
+    mrows = [['<a class="acct-link" href="' + F('store-run-delivered') + '">R20261202-0051</a>', WFN(), T('网页', 'Web'), st(T('已交付', 'Delivered'), 'is-ok'), '50 credits', T('12月2日 14:10', 'Dec 2, 14:10'), T('12月5日 14:15', 'Dec 5, 14:15')],
+             ['<a class="acct-link" href="' + F('store-run-delivered') + '">R20261201-0038</a>', WFN(), 'App', st(T('已交付', 'Delivered'), 'is-ok'), '80 credits', T('12月1日 09:30', 'Dec 1, 09:30'), T('已验收', 'Accepted')]]
+    mlead = T('你在众妙之门是成员，这里只显示你本人发起的运行。账单、企业管理和 API Key 由企业管理员查看。', 'You are a member of 众妙之门, so only runs you started are shown. Bills, business management and API keys are handled by business admins.')
+    acct_page('account-runs-member', 'runs', T('运行记录', 'Runs'), head(T('运行记录', 'Runs'), mlead) + filters + table(cols, mrows, 'acct-wide') + '<div class="profile-business-toolbar">' + btn(T('刷新', 'Refresh'), '#', 'secondary') + '<span class="store-small">' + T('共 2 条', '2 runs') + '</span></div>', member=True)
     acct_page('account-runs-empty', 'runs', T('运行记录', 'Runs'), head(T('运行记录', 'Runs'), lead) + empty)
 
 # ---------------------------------------------------------------- MP08 acceptance & appeals
@@ -390,6 +400,34 @@ def usage_pages():
     kcols = [T('Key', 'Key'), T('账户', 'Account'), T('运行次数', 'Runs'), T('本月已扣 / 月度预算', 'Charged / monthly budget'), T('预留中 credits', 'Credits reserved')]
     acct_page('account-usage-key', 'usage', T('用量明细', 'Usage details'), '<h2 id="profile-title">' + T('用量明细', 'Usage details') + '</h2>' + lead + tabs3('account-usage-key') + table(kcols, krows) + note + toolbar, context=False)
 
+# ---------------------------------------------------------------- Business management: per-member cap on shared credits (PRD 7.3-10, 14.3)
+def org_pages():
+    lead = T('共 4 位成员。Teams 每个付费名额的月内含 credits 只给本人用，企业加购的 credits 全员共享；Enterprise 只用企业共享 credits。成员先用本人席位 credits，用完再用企业共享 credits。管理员只能查看用量信息，不能查看他人的任务正文。',
+             '4 members. On Teams, each paid seat’s monthly credits are for that member only, and credits the business buys are shared by everyone; Enterprise uses shared business credits only. Members spend their seat credits first, then shared credits. Admins see usage metadata, not other members’ task content.')
+    pool = ('<div class="acct-budget"><div class="acct-budget__row"><div><b>' + T('企业共享 credits', 'Shared business credits') + '</b><small>' + T('本周期成员已用 1,120 credits；企业 API Key 的用量按 Key 预算管，不算进成员上限', 'Members used 1,120 credits this cycle; business API keys are governed by key budgets and do not count toward member limits') + '</small></div>'
+            '<div class="acct-budget__num"><b>6,000</b><span> credits ' + T('余额', 'left') + '</span>' + link(T('查看余额与充值', 'Balance and top-ups'), F('billing') + '#credits') + '</div></div></div>')
+    acts = lambda cap=False, role=True: ('<div class="acct-row-actions">' + link(T('查看用量', 'View usage')) + link(T('设共享上限', 'Set shared limit'), F('account-org-cap') if cap else '#') + (link(T('调整权限', 'Change permissions')) if role else '') + '</div>')
+    member = lambda: T('成员（可使用）', 'Member (paid access)')
+    rows = [
+        [T('李琳（你）', '李琳 (you)') + '<small>li***@example.com</small>', T('管理员（可使用）', 'Admin (paid access)'), '320', T('不限', 'No limit'), acts(role=False)],
+        ['wa***@example.com', member(), '500 ' + chip(T('已到上限', 'Limit reached'), 'is-unknown'), '500 credits', acts(cap=True)],
+        ['ch***@example.com', member(), '300', T('不限', 'No limit'), acts()],
+        ['zh***@example.com', member(), '0', T('0 · 不能用共享 credits', '0 · no shared credits'), acts()],
+    ]
+    cols = [T('成员', 'Member'), T('角色', 'Role'), T('本周期已用共享 credits', 'Shared credits used this cycle'), T('共享额度上限', 'Shared-credit limit'), T('操作', 'Actions')]
+    rule = ('<p class="store-small store-mt">' + T('共享额度上限默认不限；设为 0 时，这位成员只能用本人席位 credits。上限只限制用量，不划拨 credits，也不影响本人席位 credits。周期与企业订阅的计费周期相同。',
+            'Shared-credit limits default to no limit. At 0, the member can use only their seat credits. A limit caps usage only; it does not allocate credits or touch seat credits. The cycle matches the business subscription’s billing cycle.') + '</p>')
+    invite = ('<section class="profile-section"><h3>' + T('邀请员工', 'Invite employees') + '</h3><p>' + T('已购买 5 个名额，已分配 4 个，邀请预留 0 个，可用 1 个。', 'Purchased: 5; assigned: 4; reserved for invitations: 0; available: 1.') + '</p>' + btn(T('新建邀请', 'Create invitation'), '#', 'secondary') + '</section>')
+    main = head(T('企业管理', 'Business management'), lead) + pool + table(cols, rows, 'acct-wide') + rule + invite
+    acct_page('account-org', 'organization', T('企业管理', 'Business management'), main, biz=True)
+    form = ('<div class="store-field" style="margin-top:0" role="group" aria-labelledby="cap-mode"><span id="cap-mode">' + T('企业共享 credits', 'Shared business credits') + '</span><div class="store-opts">'
+            '<span class="store-opt"><i></i>' + T('不限（默认）', 'No limit (default)') + '</span><span class="store-opt is-on"><i></i>' + T('设上限', 'Set a limit') + '</span><span class="store-opt"><i></i>' + T('不能用（上限 0）', 'Not allowed (limit 0)') + '</span></div></div>'
+            '<div class="store-field"><label for="cap-num">' + T('每个周期最多用', 'Most this member can use per cycle') + '</label><span class="store-unit"><input class="store-input" id="cap-num" value="800"><i>credits</i></span>'
+            '<small class="store-hint">' + T('本周期已用 500 credits，企业共享余额 6,000 credits。', 'Used 500 credits this cycle; 6,000 shared credits left.') + '</small></div>'
+            '<p class="store-small store-mt">' + T('保存后立即生效，下一次报价按新上限校验，已在运行的任务不受影响。上限只限制用量，不划拨 credits。', 'Changes apply at once: the next quote is checked against the new limit, and runs in progress are not affected. A limit caps usage only; it does not allocate credits.') + '</p>')
+    d = dialog('org-cap', T('设置共享额度上限', 'Set shared-credit limit'), 'wa***@example.com · ' + member(), form,
+               '<span class="grow">' + T('从 500 改为 800 credits', 'From 500 to 800 credits') + '</span><a class="cp-button secondary" href="' + F('account-org') + '">' + T('取消', 'Cancel') + '</a><a class="cp-button" href="' + F('account-org') + '">' + T('保存', 'Save') + '</a>')
+    acct_page('account-org-cap', 'organization', T('设置共享额度上限', 'Set shared-credit limit'), main, extra=d, biz=True)
 for LANG in ('zh', 'en'):
-    developers(); device(); confirm(); keys_pages(); runs_pages(); review_pages(); usage_pages()
+    developers(); device(); confirm(); keys_pages(); runs_pages(); review_pages(); usage_pages(); org_pages()
 print('done')

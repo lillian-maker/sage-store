@@ -2,9 +2,10 @@ import type { IconName } from '../../components/Icon/Icon';
 import type { TagTone } from '../../components/Tag/Tag';
 
 /** Design fixtures for the Sage Store screens. Prices are the PRD v0.9 placeholder prices; states are examples. */
-export type WfStatus = 'trial' | 'listed' | 'preparing';
-export const STATUS_LABEL: Record<WfStatus, string> = { trial: '可试用', listed: '已上架', preparing: '筹备中' };
-export const STATUS_TONE: Record<WfStatus, TagTone> = { trial: 'info', listed: 'success', preparing: 'neutral' };
+/** Customers only see two states: listed (after internal testing and the six launch gates) and in preparation. */
+export type WfStatus = 'listed' | 'preparing';
+export const STATUS_LABEL: Record<WfStatus, string> = { listed: '已上架', preparing: '筹备中' };
+export const STATUS_TONE: Record<WfStatus, TagTone> = { listed: 'success', preparing: 'neutral' };
 
 export interface Workflow {
   id: string;
@@ -36,7 +37,7 @@ export const perUnit = (w: Pick<Workflow, 'unit' | 'price'>) => `${w.price} / ${
 
 export const WORKFLOWS: Workflow[] = [
   {
-    id: 'content-review', name: '工业级内容审核', icon: 'image', status: 'trial',
+    id: 'content-review', name: '工业级内容审核', icon: 'image', status: 'listed',
     oneLiner: '按设计规范和合规规则审核商品图：测安全距离，逐项判断法务合规、措辞、平台规则、设计常识是否符合',
     card: '按设计规范和合规规则逐张审核商品图，交付审核报告',
     unit: '每张图', price: '10 credits', trial: '首次免费 5 张', source: '内容审核工作台', scene: '新市场进入与上架 · 商品上新',
@@ -46,7 +47,7 @@ export const WORKFLOWS: Workflow[] = [
     free: ['图片无法读取、格式不支持或超过 20 MB', '这张图所有规则都“无法判断”'],
     platformKb: '内容审核规则库 · 法务合规、措辞、平台规则、设计常识；北美文化规则建设中',
     enterpriseKb: '可选：品牌视觉规范、产品线设计红线；未挂载时按平台通用规范审核',
-    notDo: '不修改图片；本期不识别材质；合规结论只依据规则库，不构成法律意见', eta: '单张约 1 分钟；20 张约 20 分钟', sample: '吸奶器主图 1 组（已去品牌）：报告与标注样式', quality: '评测题集待建；可试用期间不展示运行数据。场景知识为 AI 整理，尚未完成人工定稿',
+    notDo: '不修改图片；本期不识别材质；合规结论只依据规则库，不构成法律意见', eta: '单张约 1 分钟；20 张约 20 分钟', sample: '吸奶器主图 1 组（已去品牌）：报告与标注样式', quality: '评测结果 XX%（占位）· 近 30 天运行 XX 次（占位）',
   },
   {
     id: 'storyboard', name: '商品分镜', icon: 'file', status: 'preparing',

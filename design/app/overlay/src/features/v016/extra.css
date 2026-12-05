@@ -26,7 +26,7 @@
 .sage-desktop .market-snapshot-card { gap: 10px; padding: 14px 16px; box-shadow: none; }
 .sage-desktop .market-snapshot-card.extension-card.v016-selected { border-color: var(--sage-brand); }
 .sage-desktop .market-badge { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border: 0; border-radius: 6px; background: var(--sage-raised); color: var(--sage-muted); font-size: 11px; font-weight: 500; }
-/* Same tones as the drawer Tag: 可试用 info, 已上架 success, 筹备中/官方/服务商 neutral. */
+/* Same tones as the drawer Tag: 已上架 success, 筹备中/官方/服务商 neutral. */
 .sage-desktop .market-badge[data-badge="tier"] { background: var(--sage-bubble); color: var(--sage-brand); }
 .sage-desktop .market-badge[data-badge="trust"] { background: var(--sage-success-soft); color: var(--sage-success); }
 .sage-desktop .extensions-page input { height: 32px; min-height: 32px; border-color: var(--sage-border); }
