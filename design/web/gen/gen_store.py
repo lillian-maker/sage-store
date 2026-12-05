@@ -149,8 +149,8 @@ prep = ('<main id="main" class="page"><div class="store-crumb"><a href="store.ht
  '</div><aside class="store-aside"><div class="store-buy"><div class="store-buy__price"><b>300 credits</b><span>/ 条视频 · 占位价</span></div>'
  '<p class="store-buy__note">筹备中，暂不能试用、报价或接入 AI 工具。<br>登记需求后，上架时通知你。</p>PREP_BTN</div></aside></div></main>')
 PREP_STATUS = '<div class="store-status"><img src="icons/info-circle.svg" alt=""><span><b style="color:#202b38;font-weight:500">筹备中：</b>暂不能试用或报价。可以先登记需求，上架时通知你。</span></div>'
-PREP_DONE = '<div class="store-status"><img src="icons/check2.svg" alt=""><span><b style="color:#202b38;font-weight:500">已记录你的需求。</b>这个工作流正在准备，上架时通知你。</span></div>'
-page('store-detail-prep.html', '爆款复刻', prep.replace('PREP_STATUS', PREP_STATUS).replace('PREP_BTN', '<a class="button primary" href="store-detail-prep-done.html">登记需求</a><p class="store-buy__hint">未登录时先登录，登录后回到这一页完成登记。</p>'))
+PREP_DONE = '<div class="store-status"><img src="icons/check2.svg" alt=""><span><b style="color:#202b38;font-weight:500">已记录你的需求。</b>这个工作流正在准备，上架时会发短信到你绑定的手机号，没绑手机号的发到注册邮箱。</span></div>'
+page('store-detail-prep.html', '爆款复刻', prep.replace('PREP_STATUS', PREP_STATUS).replace('PREP_BTN', '<label class="store-notify"><input type="checkbox" checked><span>上架时通知我<small>发短信到你绑定的手机号；<span class="store-nw">没绑的发到注册邮箱。</span></small></span></label><a class="button primary" href="store-detail-prep-done.html">登记需求</a><p class="store-buy__hint">未登录时先登录，登录后回到这一页完成登记。</p>'))
 page('store-detail-prep-done.html', '爆款复刻', prep.replace('PREP_STATUS', PREP_DONE).replace('PREP_BTN', '<span class="button secondary is-done" aria-disabled="true"><img src="icons/check2.svg" alt="">已登记需求</span><p class="store-buy__hint">上架时通知你。</p>'), user=True)
 
 # ---------- MP03 运行 + MP08 结果 ----------

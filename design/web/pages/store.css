@@ -338,3 +338,6 @@ a.store-balance-link{display:inline-flex;align-items:center;gap:2px;min-height:3
 a.store-balance-link:hover{text-decoration:underline}
 a.store-balance-link img{width:14px;height:14px;opacity:.7}
 .store-four p .store-nw,.store-two p .store-nw{display:inline;margin:0;font-size:inherit;color:inherit}
+.store-notify{display:flex;align-items:flex-start;gap:10px;margin:0 0 14px;font-size:14px;color:#202b38;line-height:1.6;cursor:pointer}
+.store-notify input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:#396397}
+.store-notify small{display:block;font-size:13px;color:#526171}
