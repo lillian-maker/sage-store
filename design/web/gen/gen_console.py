@@ -51,16 +51,16 @@ def developers():
     dirs = [('start', T('快速开始', 'Quick start')), ('auth', T('授权方式', 'Authorization')), ('tools', T('工具说明', 'Tools')), ('errors', T('错误码', 'Error codes')), ('example', T('示例对话', 'Example conversation'))]
     nav = '<nav class="store-doc__dir" aria-label="' + T('本页目录', 'On this page') + '"><b>' + T('本页目录', 'On this page') + '</b>' + ''.join('<a href="#' + k + '"' + (' aria-current="true"' if i == 0 else '') + '>' + v + '</a>' for i, (k, v) in enumerate(dirs)) + '</nav>'
     tools = [
-        ('sage.search', T('找当前 Key 可用的工作流', 'Find workflows available to <span class="store-nw">this key</span>'), T('关键词、场景', 'Keywords, scenario'), T('编号、名称、结果单位、<span class="store-nw">单价、是否可用</span>', 'ID, name, result unit, unit price, availability')),
-        ('sage.describe', T('读工作流的输入、交付物、结果定义和所用场景知识', 'Read inputs, deliverables, result definition and scenario knowledge'), T('工作流编号', 'Workflow ID'), T('输入格式、样例链接、<span class="store-nw">不收费情形、申诉期</span>', 'Input format, sample link, no-charge cases, appeal window')),
-        ('sage.upload', T('上传本次运行的输入文件', 'Upload input files for this run'), T('文件', 'File'), T('文件编号、过期时间', 'File ID, expiry')),
-        ('sage.quote', T('报价', 'Get a quote'), T('工作流编号、输入', 'Workflow ID, inputs'), T('报价编号、预计消耗、最多消耗、有效期；超出单次上限时给网页确认链接', 'Quote ID, estimate, maximum, validity; a web confirmation link when over the per-run limit')),
-        ('sage.run', T('按报价发起运行', 'Start a run from a quote'), T('报价编号、幂等键', 'Quote ID, <span class="store-nw">idempotency key</span>'), T('运行编号、状态、预留的 credits', 'Run ID, status, reserved credits')),
-        ('sage.provide_input', T('补充输入后继续运行', 'Provide missing input and continue'), T('运行编号、<span class="store-nw">补充内容</span>', 'Run ID, input'), T('新状态', 'New status')),
-        ('sage.get_run', T('查状态、取交付物', 'Check status and fetch deliverables'), T('运行编号', 'Run ID'), T('进度、交付物链接、出处、实际扣的 credits、申诉截止时间', 'Progress, deliverable links, sources, credits charged, appeal deadline')),
-        ('sage.accept', T('确认验收，提前结束申诉期', 'Accept and close the appeal window early'), T('运行编号', 'Run ID'), T('验收结果', 'Acceptance result')),
-        ('sage.appeal', T('提交申诉', 'Submit an appeal'), T('运行编号、单位、条目、理由', 'Run ID, units, item, reason'), T('申诉编号', 'Appeal ID')),
-        ('sage.balance', T('查余额和预算', 'Check balance and budgets'), T('无', 'None'), T('余额、本月预算、已用、单次上限', 'Balance, monthly budget, used, per-run limit')),
+        ('sage_search', T('找当前 Key 可用的工作流', 'Find workflows available to <span class="store-nw">this key</span>'), T('关键词、场景', 'Keywords, scenario'), T('编号、名称、结果单位、<span class="store-nw">单价、是否可用</span>', 'ID, name, result unit, unit price, availability')),
+        ('sage_describe', T('读工作流的输入、交付物、结果定义和所用场景知识', 'Read inputs, deliverables, result definition and scenario knowledge'), T('工作流编号', 'Workflow ID'), T('输入格式、样例链接、<span class="store-nw">不收费情形、申诉期</span>', 'Input format, sample link, no-charge cases, appeal window')),
+        ('sage_upload', T('上传本次运行的输入文件', 'Upload input files for this run'), T('文件', 'File'), T('文件编号、过期时间', 'File ID, expiry')),
+        ('sage_quote', T('报价', 'Get a quote'), T('工作流编号、输入', 'Workflow ID, inputs'), T('报价编号、预计消耗、最多消耗、有效期；超出单次上限时给网页确认链接', 'Quote ID, estimate, maximum, validity; a web confirmation link when over the per-run limit')),
+        ('sage_run', T('按报价发起运行', 'Start a run from a quote'), T('报价编号、幂等键', 'Quote ID, <span class="store-nw">idempotency key</span>'), T('运行编号、状态、预留的 credits', 'Run ID, status, reserved credits')),
+        ('sage_provide_input', T('补充输入后继续运行', 'Provide missing input and continue'), T('运行编号、<span class="store-nw">补充内容</span>', 'Run ID, input'), T('新状态', 'New status')),
+        ('sage_get_run', T('查状态、取交付物', 'Check status and fetch deliverables'), T('运行编号', 'Run ID'), T('进度、交付物链接、出处、实际扣的 credits、申诉截止时间', 'Progress, deliverable links, sources, credits charged, appeal deadline')),
+        ('sage_accept', T('确认验收，提前结束申诉期', 'Accept and close the appeal window early'), T('运行编号', 'Run ID'), T('验收结果', 'Acceptance result')),
+        ('sage_appeal', T('提交申诉', 'Submit an appeal'), T('运行编号、单位、条目、理由', 'Run ID, units, item, reason'), T('申诉编号', 'Appeal ID')),
+        ('sage_balance', T('查余额和预算', 'Check balance and budgets'), T('无', 'None'), T('余额、本月预算、已用、单次上限', 'Balance, monthly budget, used, per-run limit')),
     ]
     errs = [
         ('INSUFFICIENT_CREDITS', T('credits 不足，需要 48 credits，当前余额 20 credits', 'Not enough credits: this needs 48 credits and the balance is 20')),
@@ -90,7 +90,7 @@ def developers():
     body = ('<main id="main" class="page">' + store_head() + tabs('store-developers') + '<div class="store-doc">' + nav + '<article>'
         '<section class="store-sec" id="start" style="padding-top:0"><h2>' + T('快速开始', 'Quick start') + '</h2><p>' + T('把下面这句话粘贴到 ChatGPT、Claude、扣子等 AI 工具里，它会读取安装说明并完成接入。提示词里没有 Key，不用先登录。', 'Paste this sentence into ChatGPT, Claude, Coze or another AI tool. It reads the install guide and connects itself. The prompt contains no key, and you do not need to sign in first.') + '</p>'
         + '<div class="store-mt">' + copybox(T('一句提示词', 'One-line prompt'), PROMPT(), T('复制', 'Copy')) + '</div>'
-        + '<div class="store-mt">' + copybox(T('MCP 地址（需要 Key）', 'MCP address (key required)'), mono('https://mcp.sagegogo.com/v1'), T('复制', 'Copy')) + '</div>'
+        + '<div class="store-mt">' + copybox(T('MCP 地址（需要 Key）', 'MCP address (key required)'), mono('https://sagegogo.com/mcp/v1'), T('复制', 'Copy')) + '</div>'
         + '<p class="store-small store-mt">' + T('MCP 地址对外开放后可用，当前为内部测试。', 'The MCP address becomes usable when it opens to the public; it is in internal testing now.') + '</p></section>'
         '<section class="store-sec" id="auth"><h2>' + T('授权方式', 'Authorization') + '</h2><div class="store-two">'
         '<div><span>' + T('设备码（推荐）', 'Device code (recommended)') + '</span><p>' + T('AI 工具第一次调用时会给出一个 8 位码和链接。在浏览器登录 Sage，核对码、选账户，再给这把 Key 起名、选可用工作流、设预算。码 15 分钟内有效；只有账户所有者能确认。', 'On its first call the AI tool shows an 8-character code and a link. Sign in to Sage in your browser, check the code, choose an account, then name the key, choose its workflows and set budgets. The code is valid for 15 minutes; only the account owner can confirm.') + '</p></div>'
@@ -262,10 +262,10 @@ def keys_pages():
         return ('<a class="acct-key" href="' + F('account-keys') + '"' + (' aria-current="true"' if k.get('cur') else '') + '><div class="acct-key__top"><b>' + k['n'] + '</b>' + chip(k['st'][1], k['st'][0] or 'is-ok') + '</div>' + mono(k['k']) +
                 '<div class="acct-key__meta"><span>' + T('本月 ', 'This month ') + k['used'] + ' credits</span><span>' + k['last'] + '</span></div><div class="acct-bar is-thin' + (' is-warn' if k.get('wcls') == 'is-warn' else '') + '"><i style="width:' + k['pct'] + '"></i></div>' + warn + '</a>')
     audit = lambda first=None: table([T('时间', 'Time'), T('工具', 'Tool'), T('运行编号', 'Run'), T('来源 IP', 'Source IP'), 'credits'], ([first] if first else []) + [
-        [T('12月2日 11:05', 'Dec 2, 11:05'), mono('sage.run'), 'R20261202-0045', '203.0.113.24', T('预留 150', 'Reserved 150')],
-        [T('12月2日 11:04', 'Dec 2, 11:04'), mono('sage.quote'), '—', '203.0.113.24', '0'],
-        [T('12月2日 10:42', 'Dec 2, 10:42'), mono('sage.get_run'), 'R20261130-0019', '203.0.113.24', '0'],
-        [T('11月30日 16:20', 'Nov 30, 16:20'), mono('sage.run'), 'R20261130-0019', '198.51.100.7', '100'],
+        [T('12月2日 11:05', 'Dec 2, 11:05'), mono('sage_run'), 'R20261202-0045', '203.0.113.24', T('预留 150', 'Reserved 150')],
+        [T('12月2日 11:04', 'Dec 2, 11:04'), mono('sage_quote'), '—', '203.0.113.24', '0'],
+        [T('12月2日 10:42', 'Dec 2, 10:42'), mono('sage_get_run'), 'R20261130-0019', '203.0.113.24', '0'],
+        [T('11月30日 16:20', 'Nov 30, 16:20'), mono('sage_run'), 'R20261130-0019', '198.51.100.7', '100'],
     ])
     wf = ''.join('<span class="store-opt sq' + (' is-on' if i == 0 else ' is-off') + '"' + ('' if i == 0 else ' aria-disabled="true"') + '><i></i>' + n + ('' if i == 0 else ' ' + chip(T('筹备中', 'In preparation'))) + '</span>'
                  for i, n in enumerate([WFN(), T('商品分镜', 'Product storyboard'), T('外部数据采集', 'External data collection'), T('广告诊断', 'Ad diagnosis')]))
@@ -280,7 +280,7 @@ def keys_pages():
     main = main_html(budget('890', '45%'), K, detail())
     acct_page('account-keys', 'keys', T('API Key', 'API keys'), main)
     # 13.2: one key over its monthly budget, and the account over its monthly total budget (key budgets may add up to more)
-    blocked = lambda why: [T('12月2日 11:20', 'Dec 2, 11:20'), mono('sage.quote'), '—', '203.0.113.24', why]
+    blocked = lambda why: [T('12月2日 11:20', 'Dec 2, 11:20'), mono('sage_quote'), '—', '203.0.113.24', why]
     kb = [dict(k) for k in K]
     kb[0].update(used='500 / 500', pct='100%', warn=T('本月预算已用完，报价已拦截', 'Monthly budget used up; quotes blocked'), wcls='is-warn')
     note = ('<div class="store-status is-warn">' + icon('info-circle') + '<span>' + T('这把 Key 本月预算已用完（500 / 500 credits），它的报价会被拦截，其他 Key 不受影响。', 'This key has used its monthly budget (500 / 500 credits). Its quotes are blocked; other keys are not affected.') + ' ' + link(T('调整预算', 'Adjust budget')) + '</span></div>')
