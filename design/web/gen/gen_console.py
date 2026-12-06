@@ -68,7 +68,7 @@ def developers():
         ('ACCOUNT_BUDGET_BLOCKED', T('账户本月总预算已用完（2,000 / 2,000 credits）', 'The account has used its monthly total budget (2,000 / 2,000 credits)')),
         ('NEEDS_WEB_CONFIRM', T('这次预计 150 credits，超出单次上限 100 credits，需要你在网页确认', 'This run is estimated at 150 credits, over the per-run limit of 100. Confirm it on the web')),
         ('WORKFLOW_NOT_ENABLED', T('这个工作流还没开通给当前 Key', 'This workflow is not enabled for the current key')),
-        ('WORKFLOW_NOT_READY', T('这个工作流正在准备，已记录你的需求', 'This workflow is in preparation. Your request has been recorded')),
+        ('WORKFLOW_NOT_READY', T('这个工作流正在准备，暂不能报价，请到网页登记需求', 'This workflow is in preparation and cannot be quoted yet. Sign up for it on the web page')),
         ('WORKFLOW_UNAVAILABLE', T('这个工作流已下架，不再接受新报价', 'This workflow has been retired and accepts no new quotes')),
         ('INPUT_INVALID', T('第 3 张图无法读取（格式<span class="store-nw">不支持），不计费</span>', 'Image 3 cannot be read (unsupported format) and is not charged')),
         ('NEED_INPUT', T('还需要：品类', 'Still needed: category')),
