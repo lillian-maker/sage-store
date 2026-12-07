@@ -4,7 +4,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.environ.get('STORE_OUT') or os.path.join(HERE, '..', 'pages')
 IMG = ['../demo/main-01.jpg','../demo/main-02.jpg','../demo/scene-03.jpg','../demo/scene-04.jpg','../demo/detail-05.jpg']
 NAMES = ['主图-01.jpg','主图-02.jpg','场景-03.jpg','场景-04.jpg','细节-05.jpg']
-PROMPT = '请阅读 https://sagegogo.com/install/market.md ，按里面的步骤把 Sage Store 接入你自己。'
+PROMPT = '请阅读 https://store.sagegogo.com/install/market.md ，按里面的步骤把 Sage Store 接入你自己。'
 
 WF = [
  dict(id='content-review', name='工业级内容审核', st='listed', scene='新市场进入与上架 · 商品上新',

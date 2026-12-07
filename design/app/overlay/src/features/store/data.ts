@@ -83,4 +83,4 @@ export const WORKFLOWS: Workflow[] = [
 ];
 
 export const SCENES = ['全部场景', '新市场进入与上架', '新品机会与老品改良', '存量增长与促销', '内容与社媒'];
-export const PROMPT = '请阅读 https://sagegogo.com/install/market.md ，按里面的步骤把 Sage Store 接入你自己。';
+export const PROMPT = '请阅读 https://store.sagegogo.com/install/market.md ，按里面的步骤把 Sage Store 接入你自己。';
