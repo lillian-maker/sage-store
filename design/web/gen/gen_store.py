@@ -83,7 +83,7 @@ def home(fn, open_menu=False):
             + sel('场景：', '全部场景') + sel('计价：', '全部') + sel('状态：', '全部') +
             '<span class="store-filters__end">共 5 条 · 1 条已上架</span></div>'
             '<div class="store-grid">' + ''.join(card(w) for w in WF) + '</div>'
-            '<div class="credits-entry"><div><img class="ui-icon" src="icons/wallet2.svg" alt="" width="28"><div><h2>Sage Store 与 Sage 共用 credits</h2><p>1 credit = 0.1 元。订阅和 credits 包都在 Sage 价格页购买。</p></div></div><a class="button secondary" href="pricing.html">查看价格</a></div>'
+            '<div class="credits-entry"><div><img class="ui-icon" src="icons/wallet2.svg" alt="" width="28"><div><h2>Sage Store 与 Sage App 共用 credits</h2><p>1 credit = 0.1 元。订阅和 credits 包都在 Sage 价格页购买。</p></div></div><a class="button secondary" href="pricing.html">查看价格</a></div>'
             '<p class="notice"><img class="ui-icon" src="icons/info-circle.svg" alt="">页面价格为占位价，内部测试完成后、对外开放前定正式价格。筹备中的工作流只展示，可以登记需求。</p></main>')
     page(fn, '市场首页', body, open_menu=open_menu)
 
@@ -193,7 +193,7 @@ page('store-run-upload.html', '上传资料', upload, user=True)
 
 quote = ('<main id="main" class="page">' + runhead('网页运行') + steps(1) + '<div class="store-run"><div class="store-panel"><div class="store-panel__head"><div><h2>确认报价</h2><p>确认后开始审核</p></div></div><div class="store-panel__body">'
  '<dl class="store-quote"><dt>交付物</dt><dd>每张图一份审核报告，另附汇总表</dd>'
- '<dt>本次依据</dt><dd>内容审核规则库 v0.3 · 未挂载企业知识，按平台通用规范审核</dd>'
+ '<dt>本次依据</dt><dd>平台通用规范 · 未挂载企业知识</dd>'
  '<dt>预计消耗</dt><dd>首次免费试用 5 张：本次 0 credit（原价 10 credits / 图，共 50 credits · 占位价）</dd>'
  '<dt>credits</dt><dd>余额 4,200 credits<small>交付合格才扣 credits，交付后 3 天内可申诉</small></dd>'
  '<dt>报价有效</dt><dd>30 分钟</dd></dl>'
@@ -220,7 +220,7 @@ def side_paid(balance):
 
 short = ('<main id="main" class="page">' + runhead('网页运行', trial=False) + steps(1) + '<div class="store-run"><div class="store-panel"><div class="store-panel__head"><div><h2>确认报价</h2><p>余额不够这次报价，充值后才能开始审核</p></div></div><div class="store-panel__body">'
  '<dl class="store-quote"><dt>交付物</dt><dd>每张图一份审核报告，另附汇总表</dd>'
- '<dt>本次依据</dt><dd>内容审核规则库 v0.3 · 未挂载企业知识，按平台通用规范审核</dd>'
+ '<dt>本次依据</dt><dd>平台通用规范 · 未挂载企业知识</dd>'
  '<dt>预计消耗</dt><dd>50 credits，最多 50 credits（10 credits / 图 × 5 张 · 占位价）</dd>'
  '<dt>credits</dt><dd>余额 20 credits<small>交付合格才扣 credits，交付后 3 天内可申诉</small></dd>'
  '<dt>报价有效</dt><dd>30 分钟</dd></dl>'
@@ -254,7 +254,7 @@ report = ('<div class="store-panel"><div class="store-panel__head"><div><h2>内�
 def settle(appealed=False):
     if not appealed:
         return ('<div class="store-panel store-settle"><div class="store-panel__body"><h3>交付与申诉</h3><p class="store-small">首次免费试用 · 未扣 credits<br>12月5日 10:42 前可申诉</p>'
-                '<ul class="store-checks"><li><img src="icons/check2.svg" alt="">4 张图各交付一份审核报告；细节-05 不合格，未计费</li><li><img src="icons/check2.svg" alt="">依据摘要：内容审核规则库 v0.3 · 未挂载企业知识 · 覆写 0 条</li></ul>'
+                '<ul class="store-checks"><li><img src="icons/check2.svg" alt="">4 张图各交付一份审核报告；细节-05 不合格，未计费</li><li><img src="icons/check2.svg" alt="">依据摘要：平台通用规范 · 规则版本 rs-2026.11 · 未挂载企业知识</li></ul>'
                 '<div style="margin-top:18px"><a class="button primary" href="#">确认验收</a><a class="button secondary" href="store-run-appeal.html">申诉</a></div>'
                 '<p class="store-small" style="margin-top:10px">确认验收后申诉期提前结束</p></div></div>'
                 '<div class="store-next"><a href="#"><div>接入其他 AI 工具<span>复制一句话，粘贴到 ChatGPT、Claude、扣子等 AI 工具即可调用</span></div><img src="icons/chevron-right.svg" alt=""></a>'
@@ -289,7 +289,7 @@ report2 = ('<div class="store-panel"><div class="store-panel__head"><div><h2>内
  + finding('2', '', '“100% 无痛”属绝对化用语', '主图-01 · 依据：场景规则 WD-031', '措辞', '不符合', 'is-bad')
  + '</div><div class="store-report__foot"><a class="store-fold" href="#">展开符合的 9 项<img src="icons/chevron-down.svg" alt=""></a><span>依据平台规则库，不构成法律意见</span></div></div></div>')
 settle2 = ('<div class="store-panel store-settle"><div class="store-panel__body"><h3>交付与申诉</h3><p class="store-small">首次免费试用 · 未扣 credits<br>12月5日 10:42 前可申诉</p>'
- '<ul class="store-checks"><li><img src="icons/check2.svg" alt="">运行已取消：主图-01、主图-02 各交付一份审核报告；没审的 3 张不计费</li><li><img src="icons/check2.svg" alt="">依据摘要：内容审核规则库 v0.3 · 未挂载企业知识 · 覆写 0 条</li></ul>'
+ '<ul class="store-checks"><li><img src="icons/check2.svg" alt="">运行已取消：主图-01、主图-02 各交付一份审核报告；没审的 3 张不计费</li><li><img src="icons/check2.svg" alt="">依据摘要：平台通用规范 · 规则版本 rs-2026.11 · 未挂载企业知识</li></ul>'
  '<div style="margin-top:18px"><a class="button primary" href="#">确认验收</a><a class="button secondary" href="#">申诉</a></div>'
  '<p class="store-small" style="margin-top:10px">确认验收后申诉期提前结束</p></div></div>'
  '<div class="store-next"><a href="store-run-upload.html"><div>再审核一批<span>10 credits / 图 · 余额 4,200 credits</span></div><img src="icons/chevron-right.svg" alt=""></a></div>')
@@ -308,7 +308,7 @@ def side_biz(avail, seat, shared, admin=False, cap=None):
 def biz_short(fn, role, warn, side, btn):
     body = ('<main id="main" class="page">' + runhead('网页运行', trial=False) + steps(1) + '<div class="store-run"><div class="store-panel"><div class="store-panel__head"><div><h2>确认报价</h2><p>企业账户 credits 不够这次报价，暂时不能开始审核</p></div></div><div class="store-panel__body">'
             '<dl class="store-quote"><dt>计费账户</dt><dd>众妙之门 · 企业 · ' + role + '</dd><dt>交付物</dt><dd>每张图一份审核报告，另附汇总表</dd>'
-            '<dt>本次依据</dt><dd>内容审核规则库 v0.3 · 未挂载企业知识，按平台通用规范审核</dd>'
+            '<dt>本次依据</dt><dd>平台通用规范 · 未挂载企业知识</dd>'
             '<dt>预计消耗</dt><dd>50 credits，最多 50 credits（10 credits / 图 × 5 张 · 占位价）</dd>'
             '<dt>报价有效</dt><dd>30 分钟</dd></dl>'
             '<div class="store-status is-warn" role="alert"><img src="icons/info-circle.svg" alt=""><span>' + warn + '</span></div>'

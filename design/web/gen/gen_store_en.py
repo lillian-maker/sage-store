@@ -81,7 +81,7 @@ def home(fn, open_menu=False):
             + sel('Scenario: ', 'All') + sel('Pricing: ', 'All') + sel('Status: ', 'All') +
             '<span class="store-filters__end">5 workflows · 1 listed</span></div>'
             '<div class="store-grid">' + ''.join(card(w) for w in WF) + '</div>'
-            '<div class="credits-entry"><div><img class="ui-icon" src="icons/wallet2.svg" alt="" width="28"><div><h2>Sage Store and Sage share credits</h2><p>1 credit = CNY 0.1. Subscriptions and credit packs are sold on the Sage pricing page.</p></div></div><a class="button secondary" href="pricing-en.html">View pricing</a></div>'
+            '<div class="credits-entry"><div><img class="ui-icon" src="icons/wallet2.svg" alt="" width="28"><div><h2>Sage Store and the Sage App share credits</h2><p>1 credit = CNY 0.1. Subscriptions and credit packs are sold on the Sage pricing page.</p></div></div><a class="button secondary" href="pricing-en.html">View pricing</a></div>'
             '<p class="notice"><img class="ui-icon" src="icons/info-circle.svg" alt="">Prices on this page are placeholders. Final prices are set after internal testing and before public launch. Workflows in preparation are shown only; you can register interest.</p></main>')
     page(fn, 'Store home', body, open_menu=open_menu)
 
@@ -190,7 +190,7 @@ page('store-run-upload-en.html', 'Upload', upload, user=True)
 
 quote = ('<main id="main" class="page">' + runhead('Web run') + steps(1) + '<div class="store-run"><div class="store-panel"><div class="store-panel__head"><div><h2>Confirm the quote</h2><p>The review starts after you confirm</p></div></div><div class="store-panel__body">'
  '<dl class="store-quote"><dt>Deliverable</dt><dd>One review report per image, plus a summary sheet</dd>'
- '<dt>Basis</dt><dd>Content review rule base v0.3 · No company knowledge attached; the platform general standard applies</dd>'
+ '<dt>Basis</dt><dd>Platform general standard · No company knowledge attached</dd>'
  '<dt>Estimated cost</dt><dd>First free trial of 5 images: 0 credit this time (regular price 10 credits / image, 50 credits in total · placeholder price)</dd>'
  '<dt>Credits</dt><dd>Balance 4,200 credits<small>Credits are charged only for accepted deliverables; you can appeal within 3 days of delivery</small></dd>'
  '<dt>Quote valid</dt><dd>30 minutes</dd></dl>'
@@ -217,7 +217,7 @@ def side_paid(balance):
 
 short = ('<main id="main" class="page">' + runhead('Web run', trial=False) + steps(1) + '<div class="store-run"><div class="store-panel"><div class="store-panel__head"><div><h2>Confirm the quote</h2><p>Your balance does not cover this quote; top up to start the review</p></div></div><div class="store-panel__body">'
  '<dl class="store-quote"><dt>Deliverable</dt><dd>One review report per image, plus a summary sheet</dd>'
- '<dt>Basis</dt><dd>Content review rule base v0.3 · No company knowledge attached; the platform general standard applies</dd>'
+ '<dt>Basis</dt><dd>Platform general standard · No company knowledge attached</dd>'
  '<dt>Estimated cost</dt><dd>50 credits, at most 50 credits (10 credits / image × 5 images · placeholder price)</dd>'
  '<dt>Credits</dt><dd>Balance 20 credits<small>Credits are charged only for accepted deliverables; you can appeal within 3 days of delivery</small></dd>'
  '<dt>Quote valid</dt><dd>30 minutes</dd></dl>'
@@ -250,7 +250,7 @@ report = ('<div class="store-panel"><div class="store-panel__head"><div><h2>Cont
 def settle(appealed=False):
     if not appealed:
         return ('<div class="store-panel store-settle"><div class="store-panel__body"><h3>Delivery and appeal</h3><p class="store-small">First free trial · no credits charged<br>Appeal by Dec 5, 10:42</p>'
-                '<ul class="store-checks"><li><img src="icons/check2.svg" alt="">One review report delivered for each of 4 images; detail-05 was unusable and not charged</li><li><img src="icons/check2.svg" alt="">Basis: content review rule base v0.3 · no company knowledge · 0 overrides</li></ul>'
+                '<ul class="store-checks"><li><img src="icons/check2.svg" alt="">One review report delivered for each of 4 images; detail-05 was unusable and not charged</li><li><img src="icons/check2.svg" alt="">Basis: platform general standard · rules rs-2026.11 · no company knowledge attached</li></ul>'
                 '<div style="margin-top:18px"><a class="button primary" href="#">Accept delivery</a><a class="button secondary" href="store-run-appeal-en.html">Appeal</a></div>'
                 '<p class="store-small" style="margin-top:10px">Accepting ends the appeal period early</p></div></div>'
                 '<div class="store-next"><a href="#"><div>Connect other AI tools<span>Copy one sentence into ChatGPT, Claude, Coze or another AI tool to call it</span></div><img src="icons/chevron-right.svg" alt=""></a>'
@@ -283,7 +283,7 @@ report2 = ('<div class="store-panel"><div class="store-panel__head"><div><h2>Con
  + finding('2', '', '“100% painless” is an absolute claim', 'main-01 · Basis: scenario rule WD-031', 'Wording', 'Fail', 'is-bad')
  + '</div><div class="store-report__foot"><a class="store-fold" href="#">Show 9 passed items<img src="icons/chevron-down.svg" alt=""></a><span>Based on the platform rule base; not legal advice</span></div></div></div>')
 settle2 = ('<div class="store-panel store-settle"><div class="store-panel__body"><h3>Delivery and appeal</h3><p class="store-small">First free trial · no credits charged<br>Appeal by Dec 5, 10:42</p>'
- '<ul class="store-checks"><li><img src="icons/check2.svg" alt="">Run cancelled: one review report delivered for each of main-01 and main-02; the 3 images not reviewed are not charged</li><li><img src="icons/check2.svg" alt="">Basis: content review rule base v0.3 · no company knowledge · 0 overrides</li></ul>'
+ '<ul class="store-checks"><li><img src="icons/check2.svg" alt="">Run cancelled: one review report delivered for each of main-01 and main-02; the 3 images not reviewed are not charged</li><li><img src="icons/check2.svg" alt="">Basis: platform general standard · rules rs-2026.11 · no company knowledge attached</li></ul>'
  '<div style="margin-top:18px"><a class="button primary" href="#">Accept delivery</a><a class="button secondary" href="#">Appeal</a></div>'
  '<p class="store-small" style="margin-top:10px">Accepting ends the appeal period early</p></div></div>'
  '<div class="store-next"><a href="store-run-upload-en.html"><div>Review another batch<span>10 credits / image · balance 4,200 credits</span></div><img src="icons/chevron-right.svg" alt=""></a></div>')
@@ -302,7 +302,7 @@ def side_biz(avail, seat, shared, admin=False, cap=None):
 def biz_short(fn, role, warn, side, btn):
     body = ('<main id="main" class="page">' + runhead('Web run', trial=False) + steps(1) + '<div class="store-run"><div class="store-panel"><div class="store-panel__head"><div><h2>Confirm the quote</h2><p>The business account does not have enough credits for this quote, so the review cannot start yet</p></div></div><div class="store-panel__body">'
             '<dl class="store-quote"><dt>Billing account</dt><dd>众妙之门 · Business · ' + role + '</dd><dt>Deliverable</dt><dd>One review report per image, plus a summary sheet</dd>'
-            '<dt>Basis</dt><dd>Content review rule base v0.3 · No company knowledge attached; the platform general standard applies</dd>'
+            '<dt>Basis</dt><dd>Platform general standard · No company knowledge attached</dd>'
             '<dt>Estimated cost</dt><dd>50 credits, at most 50 credits (10 credits / image × 5 · placeholder price)</dd>'
             '<dt>Quote valid</dt><dd>30 minutes</dd></dl>'
             '<div class="store-status is-warn" role="alert"><img src="icons/info-circle.svg" alt=""><span>' + warn + '</span></div>'

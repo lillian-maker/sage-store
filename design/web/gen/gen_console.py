@@ -179,7 +179,7 @@ def confirm():
     def rows(off=False):
         return ('<dl class="store-quote' + (' is-off' if off else '') + '"><dt>' + T('发起方', 'Source') + '</dt><dd>' + T('外部 · Claude · ', 'External · Claude · ') + mono(KEY_CLAUDE) + '</dd>'
                 '<dt>' + T('工作流', 'Workflow') + '</dt><dd>' + WFN() + '</dd><dt>' + T('输入', 'Inputs') + '</dt><dd>' + T('15 张图 · 品类：吸奶器', '15 images · category: breast pumps') + '</dd>'
-                '<dt>' + T('依据的知识', 'Knowledge') + '</dt><dd>' + T('内容审核规则库 v0.3<small>未挂载企业知识，按平台<span class="store-nw">通用规范审核</span></small>', 'Content review rules v0.3<small>No company knowledge attached; platform default rules apply</small>') + '</dd>'
+                '<dt>' + T('依据的知识', 'Knowledge') + '</dt><dd>' + T('平台通用规范<small>未挂载企业知识</small>', 'Platform general standard<small>No company knowledge attached</small>') + '</dd>'
                 '<dt>' + T('费用', 'Cost') + '</dt><dd>' + T('预计消耗 150 credits，最多 150 credits（占位价）', 'Estimated 150 credits, at most 150 credits (placeholder price)') + '<small>' + T('这把 Key 单次上限 100 credits；本月已用 320 / 500 credits', 'This key’s per-run limit is 100 credits; 320 / 500 credits used this month') + '</small></dd>'
                 '<dt>credits</dt><dd>' + T('余额 4,200 credits · 交付合格才扣，交付后 3 天内可申诉', 'Balance 4,200 credits · charged only for qualified results; appeal within 3 days of delivery') + '<small><a class="store-balance-link" href="' + F('billing') + '#credits">' + T('查看余额与充值', 'View balance and top-ups') + '<img src="icons/chevron-right.svg" alt=""></a></small></dd></dl>')
     head = '<div class="store-narrow__head"><h1>' + T('确认一笔超出单次上限的费用', 'Confirm a charge over the per-run limit') + '</h1><p>' + T('报价编号 Q8K2M4 · 由你的 AI 工具发起', 'Quote Q8K2M4 · started by your AI tool') + '</p></div>'
@@ -210,16 +210,18 @@ def aside(cur, context, biz=False, member=False):
              ('runs', 'list-check', T('运行记录', 'Runs'), F('account-runs')), ('review', 'clipboard-check', T('待验收与申诉', 'Acceptance & appeals'), F('account-review'))]
     if member:
         items = [i for i in items if i[0] not in ('billing', 'organization', 'keys')]
-    ctx = ''
-    if context:
-        ctx = ('<section class="account-context" aria-label="' + T('计费账户', 'Billing account') + '"><label for="acct-select">' + T('当前计费账户', 'Current billing account') + '</label><select id="acct-select"><option>' + T('李琳 · 个人', '李琳 · Personal') + '</option><option' + (' selected' if biz else '') + '>' + T('众妙之门 · 企业', '众妙之门 · Business') + '</option></select></section>')
+    # 与官网一致：账户切换放在左栏底部，有两个及以上账户时显示（示例人物有个人与众妙之门两个账户）。
+    current = T('众妙之门 · 企业', '众妙之门 · Business') if biz else T('李琳 · 个人', '李琳 · Personal')
+    ctx = ('<section class="account-switch" aria-label="' + T('计费账户', 'Billing account') + '"><label for="acct-select">' + T('当前计费账户', 'Current billing account') + '</label>'
+           '<span class="sage-select sage-select--block"><button class="sage-select__toggle" id="acct-select" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="sage-select__value">' + current + '</span>'
+           '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></span></section>')
     out = ''
     for key, ic, label, href in items:
         badge = '<span class="acct-badge" aria-label="' + T('3 个待验收', '3 awaiting acceptance') + '">3</span>' if key == 'review' else ''
         out += '<a href="' + href + '"' + (' aria-current="page"' if key == cur else '') + '><img src="icons/' + ic + '.svg" width="20" height="20" alt=""><span>' + label + '</span>' + badge + '</a>'
-    return '<aside aria-label="' + T('个人设置导航', 'Personal settings navigation') + '">' + ctx + out + '</aside>'
+    return '<aside aria-label="' + T('个人设置导航', 'Personal settings navigation') + '">' + out + ctx + '</aside>'
 
-def acct_page(name, cur, title, content, context=True, extra='', biz=False, member=False):
+def acct_page(name, cur, title, content, context=False, extra='', biz=False, member=False):
     fn = F(name)
     en = LANG == 'en'
     alt = SEN['alternates'](fn) if en else SZH['alternates'](fn, False)
@@ -338,7 +340,7 @@ def runs_pages():
         ['R20261201-0031', WFN(), EXT('Cursor', 'sk-sage-ac01-7c4d…21e8'), st(T('已交付', 'Delivered'), 'is-ok'), '120 credits', T('12月1日 18:00', 'Dec 1, 18:00'), T('12月4日 18:05', 'Dec 4, 18:05')],
         ['R20261130-0021', WFN(), EXT(T('扣子', 'Coze'), 'sk-sage-ac01-e9f0…4b7a'), st(T('已交付', 'Delivered'), 'is-ok'), '40 credits', T('11月30日 09:25', 'Nov 30, 09:25'), '<span class="acct-soon">' + T('12月3日 09:30', 'Dec 3, 09:30') + '</span>'],
         ['R20261130-0019', WFN(), EXT('Claude', KEY_CLAUDE), st(T('申诉中', 'In appeal'), 'is-unknown'), '100 credits', T('11月30日 16:20', 'Nov 30, 16:20'), T('11月30日 16:24 提交申诉', 'Appealed Nov 30, 16:24')],
-        ['R20261128-0007', WFN(), T('网页', 'Web'), st(T('已取消 · 交付 2 张', 'Cancelled · 2 delivered'), 'is-prep'), '20 credits', T('11月28日 14:02', 'Nov 28, 14:02'), T('已验收', 'Accepted')],
+        ['R20261128-0007', WFN(), T('网页', 'Web'), st(T('已取消 · 交付 2 张', 'Cancelled · 2 delivered'), 'is-prep'), '20 credits', T('11月28日 14:02', 'Nov 28, 14:02'), T('到期已验收', 'Accepted at deadline')],
         ['R20261127-0003', WFN(), EXT('ChatGPT', 'sk-sage-ac01-3a5b…c0d2'), st(T('失败', 'Failed'), 'is-bad'), T('0 credit · 预留已退回', '0 credit · reservation returned'), T('11月27日 10:11', 'Nov 27, 10:11'), '—'],
     ]
     for r in rows:
@@ -367,7 +369,7 @@ def review_pages():
     lead = T('交付后 3 天内可以申诉；确认验收后申诉期提前结束。到期没处理按已验收。', 'You can appeal within 3 days of delivery; accepting ends the window early. Runs not handled by the deadline count as accepted.')
     acct_page('account-review', 'review', T('待验收与申诉', 'Acceptance & appeals'), head(T('待验收与申诉', 'Acceptance & appeals'), lead) + tabs2('account-review') + table(cols, rows, 'acct-wide') + '<p class="store-small store-mt">' + T('按截止时间排序，不足 24 小时的标橙。', 'Sorted by deadline; under 24 hours left is shown in orange.') + '</p>')
     arow = [
-        ['A1130-02', 'R20261130-0019' + '<small>' + T('外部 · Claude', 'External · Claude') + '</small>', T('场景-03.jpg · 第 3 条 · 结论判错', 'scene-03.jpg · item 3 · wrong verdict'), T('11月30日 16:24', 'Nov 30, 16:24'), chip(T('申诉中 · 2 个工作日内判定', 'In review · decision within 2 business days'), 'is-unknown'), link(T('补充材料', 'Add material'))],
+        ['A1130-02', 'R20261130-0019' + '<small>' + T('外部 · Claude', 'External · Claude') + '</small>', T('场景-03.jpg · 第 3 条 · 结论判错', 'scene-03.jpg · item 3 · Wrong result'), T('11月30日 16:24', 'Nov 30, 16:24'), chip(T('申诉中 · 2 个工作日内判定', 'In review · decision within 2 business days'), 'is-unknown'), link(T('补充材料', 'Add material'))],
         ['A1124-01', 'R20261124-0012' + '<small>' + T('网页', 'Web') + '</small>', T('主图-02.jpg · 漏掉问题', 'main-02.jpg · missed an issue'), T('11月24日 11:02', 'Nov 24, 11:02'), chip(T('申诉成立 · 已退回 10 credits', 'Upheld · 10 credits returned'), 'is-ok'), link(T('查看理由', 'View reason'))],
         ['A1120-03', 'R20261120-0005' + '<small>' + T('外部 · Cursor', 'External · Cursor') + '</small>', T('细节-05.jpg · 依据引用错误', 'detail-05.jpg · wrong source cited'), T('11月20日 15:40', 'Nov 20, 15:40'), chip(T('不成立 · 未退 credits', 'Not upheld · no refund'), 'is-prep'), link(T('查看理由', 'View reason'))],
     ]
@@ -418,12 +420,12 @@ def org_pages():
     rule = ('<p class="store-small store-mt">' + T('共享额度上限默认不限；设为 0 时，这位成员只能用本人席位 credits。上限只限制用量，不划拨 credits，也不影响本人席位 credits。周期与企业订阅的计费周期相同。',
             'Shared-credit limits default to no limit. At 0, the member can use only their seat credits. A limit caps usage only; it does not allocate credits or touch seat credits. The cycle matches the business subscription’s billing cycle.') + '</p>')
     invite = ('<section class="profile-section"><h3>' + T('邀请员工', 'Invite employees') + '</h3><p>' + T('已购买 5 个名额，已分配 4 个，邀请预留 0 个，可用 1 个。', 'Purchased: 5; assigned: 4; reserved for invitations: 0; available: 1.') + '</p>' + btn(T('新建邀请', 'Create invitation'), '#', 'secondary') + '</section>')
-    main = head(T('企业管理', 'Business management'), lead) + pool + table(cols, rows, 'acct-wide') + rule + invite
+    main = head(T('企业管理', 'Business management'), '') + '<p class="acct-lead" style="margin:16px 0">' + lead + '</p>' + pool + table(cols, rows, 'acct-wide') + rule + invite
     acct_page('account-org', 'organization', T('企业管理', 'Business management'), main, biz=True)
     form = ('<div class="store-field" style="margin-top:0" role="group" aria-labelledby="cap-mode"><span id="cap-mode">' + T('企业共享 credits', 'Shared business credits') + '</span><div class="store-opts">'
-            '<span class="store-opt"><i></i>' + T('不限（默认）', 'No limit (default)') + '</span><span class="store-opt is-on"><i></i>' + T('设上限', 'Set a limit') + '</span><span class="store-opt"><i></i>' + T('不能用（上限 0）', 'Not allowed (limit 0)') + '</span></div></div>'
+            '<span class="store-opt"><i></i>' + T('不限（默认）', 'No limit (default)') + '</span><span class="store-opt is-on"><i></i>' + T('设上限', 'Set a limit') + '</span></div></div>'
             '<div class="store-field"><label for="cap-num">' + T('每个周期最多用', 'Most this member can use per cycle') + '</label><span class="store-unit"><input class="store-input" id="cap-num" value="800"><i>credits</i></span>'
-            '<small class="store-hint">' + T('本周期已用 500 credits，企业共享余额 6,000 credits。', 'Used 500 credits this cycle; 6,000 shared credits left.') + '</small></div>'
+            '<small class="store-hint">' + T('本周期已用 500 credits，企业共享余额 6,000 credits。填 0 即不能用企业共享 credits。', '500 credits used this cycle; 6,000 shared credits left. Enter 0 to block shared credits.') + '</small></div>'
             '<p class="store-small store-mt">' + T('保存后立即生效，下一次报价按新上限校验，已在运行的任务不受影响。上限只限制用量，不划拨 credits。', 'Changes apply at once: the next quote is checked against the new limit, and runs in progress are not affected. A limit caps usage only; it does not allocate credits.') + '</p>')
     d = dialog('org-cap', T('设置共享额度上限', 'Set shared-credit limit'), 'wa***@example.com · ' + member(), form,
                '<span class="grow">' + T('从 500 改为 800 credits', 'From 500 to 800 credits') + '</span><a class="cp-button secondary" href="' + F('account-org') + '">' + T('取消', 'Cancel') + '</a><a class="cp-button" href="' + F('account-org') + '">' + T('保存', 'Save') + '</a>')

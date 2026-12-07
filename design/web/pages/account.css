@@ -2,9 +2,14 @@
    （content-pages.css:21-23、:123-143、:276；“当前计费账户”同 billing.css:32 的 #billing-account-context；页签同 content-pages.css:221-223 .usage-tab）。 */
 .acct .sage-profile aside a{position:relative}
 .acct-badge{margin-left:auto;min-width:20px;padding:0 6px;border-radius:10px;background:#396397;color:#fff;font-size:12px;line-height:20px;text-align:center;font-variant-numeric:tabular-nums}
-.acct .account-context{padding:0 16px 24px;font-size:13px;color:#526171;overflow-wrap:anywhere}
-.acct .account-context label{display:block;margin:0 0 6px}
-.acct .account-context select{width:100%;min-height:44px;border:1px solid #d7e2ed;border-radius:8px;background:#fff;color:#202b38;padding:8px;font:inherit;font-size:13px}
+/* 左栏底部“当前计费账户”，同官网 content-pages.css 的 .account-switch 与 .sage-select__toggle。 */
+.acct .sage-profile-layout>aside .account-switch{margin:24px 0 0;padding:20px 12px 0;border-top:1px solid #e4e9ef;font-size:13px;color:#526171}
+.acct .account-switch label{display:block;margin:0 0 8px;font-size:12px;color:#526171}
+.acct .sage-select{position:relative;display:flex;width:100%;min-width:0}
+.acct .sage-select__toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-width:0;min-height:44px;margin:0;padding:0 10px 0 12px;border:1px solid #d7e2ed;border-radius:8px;background:#fff;color:#202b38;font:inherit;font-size:14px;font-weight:400;line-height:1.5;text-align:left;white-space:nowrap;cursor:pointer}
+.acct .sage-select__value{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.acct .sage-select__toggle svg{width:16px;height:16px;flex:none;color:#526171}
+@media(max-width:600px){.acct .sage-profile-layout>aside .account-switch{flex-basis:100%}}
 .acct-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:20px}
 .acct-head h2{margin-bottom:6px!important}
 .acct-lead{font-size:14px;line-height:1.7;color:#526171;margin:0;max-width:64ch}
@@ -83,7 +88,7 @@
 .acct-check{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:12px;font-size:14px;color:#202b38}
 .acct-check input{width:18px;height:18px;accent-color:#396397}
 @media(max-width:1180px){.acct-keys{grid-template-columns:1fr}}
-@media(max-width:760px){.acct-head{flex-direction:column;gap:12px}.acct-budget__row{flex-direction:column;align-items:flex-start;gap:8px}.acct-detail{padding:18px}.acct-detail__head{flex-direction:column}.acct-kv{grid-template-columns:96px minmax(0,1fr)}.acct-filters select{min-width:0}.acct-filters label{flex:1 1 calc(50% - 4px)}.acct-filters select{width:100%}.acct-badge{margin-left:4px}.acct .account-context{flex:1 1 100%;padding:0 0 8px}}
+@media(max-width:760px){.acct-head{flex-direction:column;gap:12px}.acct-budget__row{flex-direction:column;align-items:flex-start;gap:8px}.acct-detail{padding:18px}.acct-detail__head{flex-direction:column}.acct-kv{grid-template-columns:96px minmax(0,1fr)}.acct-filters select{min-width:0}.acct-filters label{flex:1 1 calc(50% - 4px)}.acct-filters select{width:100%}.acct-badge{margin-left:4px}}
 .acct-dialog h2:focus,.acct-dialog h2:focus-visible{outline:none}
 .acct-secret .store-mono{word-break:break-all}
 .acct .usage-tabs{margin-top:16px}
@@ -91,6 +96,6 @@
 @media(max-width:760px){.acct .profile-business-table{min-width:640px}.acct .acct-wide .profile-business-table{min-width:820px}}
 .page-profile .acct-dialog h2[tabindex]:focus,.page-profile .acct-dialog h2[tabindex]:focus-visible{outline:none}
 .acct-secret .store-mono{font-size:13px}
-.acct-filters select{min-height:44px;border:1px solid #d7e2ed;border-radius:8px;background:#fff;padding:8px;font:inherit;font-size:14px;color:#202b38}
+.acct-filters select{-webkit-appearance:none;appearance:none;min-height:44px;border:1px solid #d7e2ed;border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23526171' stroke-width='1.6'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 10px center/16px;padding:0 34px 0 12px;font:inherit;font-size:14px;line-height:1.5;color:#202b38;cursor:pointer}
 @media(max-width:760px){.acct-filters select{flex:1 1 calc(50% - 4px)}}
 @media(max-width:760px){.acct-kv{grid-template-columns:112px minmax(0,1fr)}.acct-secret{flex-direction:column;align-items:stretch}.acct-secret .cp-button{align-self:flex-start}}
